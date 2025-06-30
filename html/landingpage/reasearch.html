@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Research Management</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #407fb9;
+            --primary-light: #4ba386;
+            --secondary: #f8f9fa;
+            --accent: #4ba386;
+            --text-dark: #212529;
+            --text-light: #6c757d;
+            --border: #e9ecef;
+            --success: #28a745;
+            --danger: #dc3545;
+            --warning: #ffc107;
+            --info: #17a2b8;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f5f7fa;
+            color: #4a5568;
+        }
+        
+        .card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+        
+        .card-header {
+            background-color: var(--primary);
+            color: white;
+            font-weight: 600;
+            padding: 1rem 1.5rem;
+            border-bottom: none;
+        }
+        
+        .nav-pills .nav-link.active {
+            background-color: var(--primary);
+            box-shadow: 0 4px 8px rgba(58, 125, 110, 0.2);
+        }
+        
+        .nav-pills .nav-link {
+            color: var(--text-dark);
+            font-weight: 500;
+            border-radius: 8px;
+            margin-bottom: 5px;
+            padding: 0.5rem 1rem;
+            transition: all 0.3s;
+        }
+        
+        .status-badge {
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.35rem 0.75rem;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .status-approved {
+            background-color: rgba(25, 135, 84, 0.1);
+            color: var(--success);
+        }
+        
+        .status-pending {
+            background-color: rgba(255, 193, 7, 0.2);
+            color: #b38a00;
+        }
+        
+        .status-rejected {
+            background-color: rgba(220, 53, 69, 0.1);
+            color: var(--danger);
+        }
+        
+        .status-revision {
+            background-color: rgba(23, 162, 184, 0.1);
+            color: var(--info);
+        }
+        
+        .search-box {
+            position: relative;
+        }
+        
+        .search-box .form-control {
+            padding-left: 2.5rem;
+            border-radius: 50px;
+            border: 1px solid #e2e8f0;
+            height: 45px;
+        }
+        
+        .search-box i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+        }
+        
+        .table th {
+            background-color: var(--primary);
+            color: white;
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.5px;
+            padding: 1rem;
+            vertical-align: middle;
+        }
+        
+        .table td {
+            padding: 0.75rem 1rem;
+            vertical-align: middle;
+            border-top: 1px solid #edf2f7;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            padding: 0.5rem 1.25rem;
+            font-weight: 500;
+            border-radius: 8px;
+        }
+        
+        .tab-content {
+            padding: 20px 0;
+        }
+        
+        .print-header {
+            display: none;
+        }
+        
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            .print-section, .print-section * {
+                visibility: visible;
+            }
+            .print-section {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+            }
+            .print-header {
+                display: block;
+                text-align: center;
+                margin-bottom: 20px;
+                padding-bottom: 10px;
+                border-bottom: 2px solid #eee;
+            }
+            .print-header img {
+                height: 60px;
+                margin-bottom: 10px;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+     <nav class="navbar navbar-expand-lg navbar-medical sticky-top bg-white">
+  <div class="container-fluid px-4 px-xl-5">
+    <!-- Enhanced Brand Logo with Medical Ribbon -->
+    <a href="landing-page.html" class="navbar-brand d-flex align-items-center nav-brand-box">
+      <div class="position-relative me-3">
+        <img src="../../assets/img/lrhimage.png" alt="Hospital Logo" style="height: 50px; width: auto; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1))">
+      </div>
+      <div class="d-flex flex-column">
+        <span class="h6 mb-0" style="background: linear-gradient(135deg, #0077b6, #2249a4); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 700;">Department of Medical Education</span>
+        <span class="small" style="color: #4a5568;">Excellence in Medical Training</span>
+      </div>
+    </a>
+
+    <!-- Mobile Toggler with Animation -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-expanded="false">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Main Navigation -->
+    <div class="collapse navbar-collapse" id="mainNavbar">
+      <ul class="navbar-nav ms-auto align-items-center">
+      
+        
+        <!-- Resources Link -->
+       
+        <!-- User Dropdown with Avatar -->
+        <li class="nav-item dropdown ms-3">
+          <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="userDropdown" data-bs-toggle="dropdown">
+            <div class="position-relative">
+              <img src="../../assets/img/RAIAAA.png" alt="User" class="rounded-circle" width="36" height="36">
+              <span class="position-absolute bottom-0 end-0 p-1 bg-success border border-2 border-white rounded-circle"></span>
+            </div>
+            <span class="ms-2 d-none d-lg-inline">Account</span>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="./profile.html"><i class="ri-user-line me-2"></i> Profile</a></li>
+            <li><a class="dropdown-item" href="#"><i class="ri-settings-3-line me-2"></i> Settings</a></li>
+            <li><a class="dropdown-item" href="./register.html"><i class="ri-user-add-line me-2"></i> Register</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="#"><i class="ri-logout-box-line me-2"></i> Logout</a></li>
+          </ul>
+        </li>
+        
+        <!-- Apply Button with Animation -->
+        <li class="nav-item ms-3">
+          <a href="./register.html" class="btn btn-apply rounded-pill">
+            <i class="ri-user-line me-2"></i>Apply Now
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+    <div class="container py-4">
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <h3 class="fw-bold" style="color: var(--primary);">Research Management</h3>
+                <p class="text-muted">Track and manage research projects</p>
+            </div>
+            <div class="col-md-6 d-flex align-items-center justify-content-end">
+                <div class="search-box w-100 me-3">
+                    <i class="fas fa-search"></i>
+                    <input type="text" class="form-control" placeholder="Search research...">
+                </div>
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#newResearchModal">
+                    <i class="fas fa-plus me-2"></i> New Research
+                </button>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <ul class="nav nav-pills card-header-pills">
+                    <li class="nav-item">
+                        <a class="nav-link active" data-bs-toggle="pill" href="#preImm">
+                            <i class="fas fa-file-alt me-2"></i> Pre-IMM (Synopsis)
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-bs-toggle="pill" href="#postImm">
+                            <i class="fas fa-file-medical me-2"></i> Post-IMM (Dissertation)
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="card-body">
+                <div class="tab-content">
+                    <!-- Pre-IMM (Synopsis) Tab -->
+                    <div class="tab-pane fade show active" id="preImm">
+                        <div class="table-responsive print-section">
+                            <table class="table table-hover" id="preImmTable">
+                                <thead>
+                                    <tr>
+                                        <th>HRID</th>
+                                        <th>Name</th>
+                                        <th>DPH</th>
+                                        <th>Supervisor</th>
+                                        <th>Topic</th>
+                                        <th>Status by CPSP</th>
+                                        <th class="no-print">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>RES2025001</td>
+                                        <td>Dr. Ali Khan</td>
+                                        <td>Medicine</td>
+                                        <td>Dr. Sarah Ahmed</td>
+                                        <td>Impact of Lifestyle on Diabetes</td>
+                                        <td><span class="status-badge status-approved">Approved</span></td>
+                                        <td class="no-print">
+                                            <button class="btn btn-sm btn-outline-primary me-1" title="View">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-outline-secondary" title="Edit">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>RES2025002</td>
+                                        <td>Dr. Fatima Raza</td>
+                                        <td>Surgery</td>
+                                        <td>Dr. Williams</td>
+                                        <td>Surgical Outcomes Study</td>
+                                        <td><span class="status-badge status-pending">Pending</span></td>
+                                        <td class="no-print">
+                                            <button class="btn btn-sm btn-outline-primary me-1" title="View">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-outline-secondary" title="Edit">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>RES2025003</td>
+                                        <td>Dr. Usman Ahmed</td>
+                                        <td>Gynecology</td>
+                                        <td>Dr. Ayesha Khan</td>
+                                        <td>Maternal Health Research</td>
+                                        <td><span class="status-badge status-revision">Revision</span></td>
+                                        <td class="no-print">
+                                            <button class="btn btn-sm btn-outline-primary me-1" title="View">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-outline-secondary" title="Edit">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <!-- Post-IMM (Dissertation) Tab -->
+                    <div class="tab-pane fade" id="postImm">
+                        <div class="table-responsive print-section">
+                            <table class="table table-hover" id="postImmTable">
+                                <thead>
+                                    <tr>
+                                        <th>HRID</th>
+                                        <th>Name</th>
+                                        <th>DPH</th>
+                                        <th>Supervisor</th>
+                                        <th>Topic</th>
+                                        <th>Status by CPSP</th>
+                                        <th class="no-print">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>RES2025101</td>
+                                        <td>Dr. Kamran Ali</td>
+                                        <td>Medicine</td>
+                                        <td>Dr. Riaz Ahmed</td>
+                                        <td>Cardiovascular Risk Factors</td>
+                                        <td><span class="status-badge status-approved">Approved</span></td>
+                                        <td class="no-print">
+                                            <button class="btn btn-sm btn-outline-primary me-1" title="View">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-outline-secondary" title="Edit">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>RES2025102</td>
+                                        <td>Dr. Sanaullah Khan</td>
+                                        <td>Pediatrics</td>
+                                        <td>Dr. Fatima Williams</td>
+                                        <td>Childhood Nutrition Study</td>
+                                        <td><span class="status-badge status-rejected">Rejected</span></td>
+                                        <td class="no-print">
+                                            <button class="btn btn-sm btn-outline-primary me-1" title="View">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-outline-secondary" title="Edit">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>RES2025103</td>
+                                        <td>Dr. Bilal Ahmed</td>
+                                        <td>Surgery</td>
+                                        <td>Dr. Sarah Khan</td>
+                                        <td>Minimally Invasive Techniques</td>
+                                        <td><span class="status-badge status-pending">Pending</span></td>
+                                        <td class="no-print">
+                                            <button class="btn btn-sm btn-outline-primary me-1" title="View">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-outline-secondary" title="Edit">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="d-flex justify-content-end mt-3 no-print">
+                    <button class="btn btn-outline-primary" id="printBtn">
+                        <i class="fas fa-print me-1"></i> Print Report
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add New Research Modal -->
+    <div class="modal fade" id="newResearchModal" tabindex="-1" aria-labelledby="newResearchModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title" id="newResearchModalLabel">Add New Research</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Research Type</label>
+                                <select class="form-select" id="researchType">
+                                    <option value="">Select Type</option>
+                                    <option value="preImm">Pre-IMM (Synopsis)</option>
+                                    <option value="postImm">Post-IMM (Dissertation)</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">HRID</label>
+                                <input type="text" class="form-control" placeholder="Enter HRID">
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Name</label>
+                                <input type="text" class="form-control" placeholder="Enter Name">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">DPH</label>
+                                <select class="form-select">
+                                    <option value="">Select Department</option>
+                                    <option>Medicine</option>
+                                    <option>Surgery</option>
+                                    <option>Gynecology</option>
+                                    <option>Pediatrics</option>
+                                    <option>Cardiology</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Supervisor Name</label>
+                                <select class="form-select">
+                                    <option value="">Select Supervisor</option>
+                                    <option>Dr. Riaz Ahmed</option>
+                                    <option>Dr. Sarah Khan</option>
+                                    <option>Dr. Williams</option>
+                                    <option>Dr. Fatima Ahmed</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Status by CPSP</label>
+                                <select class="form-select">
+                                    <option value="">Select Status</option>
+                                    <option>Approved</option>
+                                    <option>Pending</option>
+                                    <option>Revision</option>
+                                    <option>Rejected</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Topic</label>
+                            <textarea class="form-control" rows="3" placeholder="Enter research topic"></textarea>
+                        </div>
+                        <div class="mb-3" id="synopsisField">
+                            <label class="form-label">Synopsis File</label>
+                            <input type="file" class="form-control">
+                        </div>
+                        <div class="mb-3 d-none" id="dissertationField">
+                            <label class="form-label">Dissertation File</label>
+                            <input type="file" class="form-control">
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary">Save Research</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+      <div class="footer-bottom bg-primary text-white py-4">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center">
+      <span>&copy; <script>document.write(new Date().getFullYear())</script> Department of Medical Education, LRH. All rights reserved.</span>
+      <div>
+        <a href="#" class="text-white me-3"><i class="ri-facebook-circle-fill"></i></a>
+        <a href="#" class="text-white me-3"><i class="ri-twitter-fill"></i></a>
+        <a href="#" class="text-white"><i class="ri-instagram-line"></i></a>
+      </div>
+    </div>
+  </div>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Toggle between synopsis and dissertation fields
+        document.getElementById('researchType').addEventListener('change', function() {
+            const type = this.value;
+            const synopsisField = document.getElementById('synopsisField');
+            const dissertationField = document.getElementById('dissertationField');
+            
+            if (type === 'preImm') {
+                synopsisField.classList.remove('d-none');
+                dissertationField.classList.add('d-none');
+            } else if (type === 'postImm') {
+                synopsisField.classList.add('d-none');
+                dissertationField.classList.remove('d-none');
+            } else {
+                synopsisField.classList.add('d-none');
+                dissertationField.classList.add('d-none');
+            }
+        });
+        
+        // Print functionality
+        document.getElementById('printBtn').addEventListener('click', function() {
+            const activeTab = document.querySelector('.tab-pane.active');
+            const printContent = activeTab.querySelector('.print-section').innerHTML;
+            const printWindow = window.open('', '', 'width=800,height=600');
+            
+            printWindow.document.write(`
+                <html>
+                    <head>
+                        <title>Research Report</title>
+                        <style>
+                            body { font-family: Arial, sans-serif; margin: 20px; }
+                            .print-header { text-align: center; margin-bottom: 20px; }
+                            .print-header img { height: 60px; margin-bottom: 10px; }
+                            table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+                            th, td { padding: 8px; text-align: left; border: 1px solid #ddd; }
+                            th { background-color: #407fb9; color: white; }
+                            .status-badge { padding: 3px 8px; border-radius: 50px; font-size: 12px; font-weight: 600; }
+                            .status-approved { background-color: rgba(25, 135, 84, 0.1); color: #28a745; }
+                            .status-pending { background-color: rgba(255, 193, 7, 0.2); color: #b38a00; }
+                            .status-rejected { background-color: rgba(220, 53, 69, 0.1); color: #dc3545; }
+                            .status-revision { background-color: rgba(23, 162, 184, 0.1); color: #17a2b8; }
+                        </style>
+                    </head>
+                    <body>
+                        <div class="print-header">
+                            <img src="https://via.placeholder.com/150x50?text=LRH+Logo" alt="Hospital Logo">
+                            <h3>${activeTab.id === 'preImm' ? 'Pre-IMM (Synopsis)' : 'Post-IMM (Dissertation)'} Research Report</h3>
+                            <p>Report generated on ${new Date().toLocaleDateString()}</p>
+                            <hr>
+                        </div>
+                        ${printContent}
+                    </body>
+                </html>
+            `);
+            
+            printWindow.document.close();
+            printWindow.focus();
+            
+            setTimeout(() => {
+                printWindow.print();
+                printWindow.close();
+            }, 500);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,992 @@
+<!doctype html>
+
+<html
+  lang="en"
+  class="light-style layout-navbar-fixed layout-wide"
+  dir="ltr"
+  data-theme="theme-default"
+  data-assets-path="../../assets/"
+  data-template="front-pages"
+  data-style="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
+
+    <title>Department of Medical Education</title>
+
+    <meta name="description" content="" />
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="../../assets/img/favicon/favicon.ico" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css">
+<script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+
+<!-- Include Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&ampdisplay=swap"
+      rel="stylesheet" />
+
+    <link rel="stylesheet" href="../../assets/vendor/fonts/remixicon/remixicon.css" />
+
+    <!-- Menu waves for no-customizer fix -->
+    <link rel="stylesheet" href="../../assets/vendor/libs/node-waves/node-waves.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Core CSS -->
+    <link rel="stylesheet" href="../../assets/vendor/css/rtl/core.css" class="template-customizer-core-css" />
+    <link rel="stylesheet" href="../../assets/vendor/css/rtl/theme-default.css" class="template-customizer-theme-css" />
+    <link rel="stylesheet" href="../../assets/css/demo.css" />
+    <link rel="stylesheet" href="../../assets/vendor/css/pages/front-page.css" />
+    <!-- Vendors CSS -->
+
+    <link rel="stylesheet" href="../../assets/vendor/libs/nouislider/nouislider.css" />
+    <link rel="stylesheet" href="../../assets/vendor/libs/swiper/swiper.css" />
+
+    <!-- Page CSS -->
+
+    <link rel="stylesheet" href="../../assets/vendor/css/pages/front-page-landing.css" />
+
+    <!-- Helpers -->
+    <script src="../../assets/vendor/js/helpers.js"></script>
+    <!--! Template customizer & Theme config files MUST be included after core stylesheets and helpers.js in the <head> section -->
+    <!--? Template customizer: To hide customizer set displayCustomizer value false in config.js.  -->
+    <script src="../../assets/vendor/js/template-customizer.js"></script>
+    <!--? Config:  Mandatory theme config file contain global vars & default theme options, Set your preferred theme option in this file.  -->
+    <script src="../../assets/js/front-config.js"></script>
+  </head>
+
+  <body>
+    <script src="../../assets/vendor/js/dropdown-hover.js"></script>
+    <script src="../../assets/vendor/js/mega-dropdown.js"></script>
+
+    <!-- Navbar: Start -->
+  <nav class="navbar navbar-expand-lg navbar-medical sticky-top">
+  <div class="container-fluid px-4 px-xl-5">
+    <!-- Enhanced Brand Logo with Medical Ribbon -->
+    <a href="landing-page.html" class="navbar-brand d-flex align-items-center nav-brand-box">
+      <div class="position-relative me-3">
+        <img src="../../assets/img/lrhimage.png" alt="Hospital Logo" style="height: 50px; width: auto; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1))">
+      </div>
+      <div class="d-flex flex-column">
+        <span class="h6 mb-0" style="background: linear-gradient(135deg, #0077b6, #2249a4); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 700;">Department of Medical Education</span>
+        <span class="small" style="color: #4a5568;">Excellence in Medical Training</span>
+      </div>
+    </a>
+
+    <!-- Mobile Toggler with Animation -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-expanded="false">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Main Navigation -->
+    <div class="collapse navbar-collapse" id="mainNavbar">
+      <ul class="navbar-nav ms-auto align-items-center">
+        <!-- Home Link -->
+        <li class="nav-item mx-1">
+          <a class="nav-link position-relative px-3" href="#landingHero">
+            <i class="ri-home-4-line me-1 d-lg-none"></i> Home
+          </a>
+        </li>
+        
+        <!-- About Dropdown -->
+        <li class="nav-item dropdown mx-1">
+          <a class="nav-link dropdown-toggle px-3" href="#" id="aboutDropdown" data-bs-toggle="dropdown">
+            <i class="ri-information-line me-1 d-lg-none"></i> About
+          </a>
+          <ul class="dropdown-menu">
+            <li><h6 class="dropdown-header text-primary">About Our Department</h6></li>
+            <li><a class="dropdown-item d-flex align-items-center" href="#pgmeOffice"><i class="ri-building-2-line me-2"></i> PGME Office</a></li>
+            <li><a class="dropdown-item d-flex align-items-center" href="#trainee"><i class="ri-eye-line me-2"></i> Mission & Vision</a></li>
+            <!-- <li><a class="dropdown-item d-flex align-items-center" href="#objectives"><i class="ri-hospital-line me-2"></i> Facilities</a></li> -->
+          </ul>
+        </li>
+        
+        <!-- Programs Mega Menu -->
+        <li class="nav-item dropdown mx-1">
+          <a class="nav-link dropdown-toggle px-3" href="#" id="programsDropdown" data-bs-toggle="dropdown">
+            <i class="ri-book-2-line me-1 d-lg-none"></i> Programs
+            <!-- <span class="notification-badge">3</span> -->
+          </a>
+          <div class="dropdown-menu dropdown-mega p-4" style="width: 600px;">
+            <div class="row">
+              <div class="col-md-6">
+                <h6 class="text-primary mb-3">Residency Programs</h6>
+                <a class="dropdown-item mb-2" href="./form.html"><i class="ri-file-edit-line me-2"></i> Fresh Induction</a>
+                <a class="dropdown-item mb-2" href="./rotation-plan.html"><i class="ri-refresh-line me-2"></i> Rotation Plan</a>
+                <a class="dropdown-item mb-2" href="./reasearch.html"><i class="ri-calendar-todo-line me-2"></i> Research</a>
+                    <a class="dropdown-item mb-2" href="./Dicipline.html"><i class="ri-flask-line me-2"></i> Dicipline</a>
+              </div>
+              <div class="col-md-6">
+                <h6 class="text-primary mb-3">Other Programs</h6>
+                    <a class="dropdown-item mb-2" href="./experince.html"><i class="ri-flask-line me-2"></i> Experience</a>
+                <a class="dropdown-item mb-2" href="#internshipProgram"><i class="ri-graduation-cap-line me-2"></i> Internship</a>
+                <a class="dropdown-item mb-2" href="#fellowship"><i class="ri-medal-line me-2"></i> Fellowships</a>
+            
+            
+              </div>
+            </div>
+          </div>
+        </li>
+        
+        <!-- Faculty Link -->
+        <li class="nav-item mx-1">
+          <a class="nav-link px-3" href="#team">
+            <i class="ri-team-line me-1 d-lg-none"></i> Faculty
+          </a>
+        </li>
+        
+        <!-- Resources Link -->
+        <li class="nav-item mx-1">
+          <a class="nav-link px-3" href="./Academic.html">
+            <i class="ri-folder-2-line me-1 d-lg-none"></i> Academics
+          </a>
+        </li>
+        
+        <!-- Contact Link -->
+        <li class="nav-item mx-1">
+          <a class="nav-link px-3" href="#landingContact">
+            <i class="ri-contacts-line me-1 d-lg-none"></i> Contact
+          </a>
+        </li>
+        
+        <!-- User Dropdown with Avatar -->
+        <li class="nav-item dropdown ms-3">
+          <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="userDropdown" data-bs-toggle="dropdown">
+            <div class="position-relative">
+              <img src="../../assets/img/RAIAAA.png" alt="User" class="rounded-circle" width="36" height="36">
+              <span class="position-absolute bottom-0 end-0 p-1 bg-success border border-2 border-white rounded-circle"></span>
+            </div>
+            <span class="ms-2 d-none d-lg-inline">Account</span>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="./profile.html"><i class="ri-user-line me-2"></i> Profile</a></li>
+            <li><a class="dropdown-item" href="#"><i class="ri-settings-3-line me-2"></i> Settings</a></li>
+            <li><a class="dropdown-item" href="./register.html"><i class="ri-user-add-line me-2"></i> Register</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="#"><i class="ri-logout-box-line me-2"></i> Logout</a></li>
+          </ul>
+        </li>
+        
+        <!-- Apply Button with Animation -->
+        <li class="nav-item ms-3">
+          <a href="./register.html" class="btn btn-apply rounded-pill">
+            <i class="ri-user-line me-2"></i>Apply Now
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Quick Access Bar -->
+<div class="bg-primary text-white py-2 d-none d-lg-block">
+  <div class="container-fluid px-4 px-xl-5">
+    <div class="d-flex justify-content-between align-items-center">
+      <div class="d-flex">
+        <a href="#" class="text-white small me-4 d-flex align-items-center">
+          <i class="ri-calendar-line me-2"></i> Academic Calendar
+        </a>
+        <a href="#" class="text-white small me-4 d-flex align-items-center">
+          <i class="ri-alarm-warning-line me-2"></i> Emergency Protocols
+        </a>
+        <a href="#" class="text-white small d-flex align-items-center">
+          <i class="ri-hospital-line me-2"></i> Hospital Portal
+        </a>
+      </div>
+      <div class="d-flex align-items-center">
+        <i class="ri-phone-line me-2"></i>
+        <span class="small">Emergency: <strong>1122</strong></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+    <!-- Navbar: End -->
+
+    <!-- Sections:Start -->
+
+    <!-- <div data-bs-spy="scroll" class="scrollspy-example"> -->
+      <!-- Hero: Start -->
+     <!-- <section id="landingHero" class="section-py landing-hero position-relative"> -->
+  <!-- Background -->
+  <!-- <div class="position-absolute top-0 start-0 w-100 h-100 z-n1 bg-white"></div> -->
+  <br><br>
+  <div class="container">
+    <!-- Hero Text Box -->
+    <!-- <div class="hero-text-box text-center mb-5">
+      <h3 class="text-white hero-title display-4 fw-bold">Department of <br> Medical Education</h3>
+      <h2 class="h4 text-light mb-8">
+        Streamline FCPS & MCPS doctor training with an all-in-one platform and live customizer.
+      </h2>
+    </div> -->
+    
+    <!-- Image Carousel -->
+    <div class="hero-carousel">
+      <div class="carousel-container position-relative" style="height: 80vh; min-height: 500px; overflow: hidden;">
+        <!-- Slide 1 - Welcome -->
+        <div class="carousel-slide active" style="background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1579684385127-1ef15d508118?ixlib=rb-1.2.1&auto=format&fit=crop&w=1600&q=80') center/cover no-repeat; height: 100%;">
+          <div class="slide-content h-100 d-flex align-items-center justify-content-center text-center text-white px-4">
+            <div style="max-width: 800px;">
+              <h2 class="display-3 fw-bold mb-4 text-white">Welcome to Our Department</h2>
+              <p class="fs-4 mb-5">Advancing medical education through innovation and excellence in teaching, research, and clinical practice.</p>
+              <a href="#" class="btn btn-primary btn-lg px-5 py-3">Explore Programs</a>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Slide 2 - Department 1 -->
+        <div class="carousel-slide" style="background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1530026186672-2cd00ffc50fe?ixlib=rb-1.2.1&auto=format&fit=crop&w=1600&q=80') center/cover no-repeat; height: 100%;">
+          <div class="slide-content h-100 d-flex align-items-center justify-content-center text-center text-white px-4">
+            <div style="max-width: 800px;">
+              <h2 class="display-3 fw-bold mb-4 text-white">Department of Cardiology</h2>
+              <p class="fs-4 mb-5">Training the next generation of cardiologists with cutting-edge techniques and research.</p>
+              <a href="#" class="btn btn-primary btn-lg px-5 py-3">Learn More</a>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Slide 3 - Department 2 -->
+        <div class="carousel-slide" style="background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-1.2.1&auto=format&fit=crop&w=1600&q=80') center/cover no-repeat; height: 100%;">
+          <div class="slide-content h-100 d-flex align-items-center justify-content-center text-center text-white px-4">
+            <div style="max-width: 800px;">
+              <h3 class="display-3 fw-bold mb-4 text-white">Department of Neurology</h3>
+              <p class="fs-4 mb-5">Advancing neurological care through innovative training programs and research initiatives.</p>
+              <a href="#" class="btn btn-primary btn-lg px-5 py-3">Learn More</a>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Slide 4 - Department 3 -->
+        <div class="carousel-slide" style="background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1581595219315-a187dd40c322?ixlib=rb-1.2.1&auto=format&fit=crop&w=1600&q=80') center/cover no-repeat; height: 100%;">
+          <div class="slide-content h-100 d-flex align-items-center justify-content-center text-center text-white px-4">
+            <div style="max-width: 800px;">
+              <h2 class="display-3 fw-bold mb-4 text-white">Department of Pediatrics</h2>
+              <p class="fs-4 mb-5">Dedicated to improving child health through education, research, and clinical care.</p>
+              <a href="#" class="btn btn-primary btn-lg px-5 py-3">Learn More</a>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Slide 5 - Department 4 -->
+        <div class="carousel-slide" style="background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1585435557343-3b092031a831?ixlib=rb-1.2.1&auto=format&fit=crop&w=1600&q=80') center/cover no-repeat; height: 100%;">
+          <div class="slide-content h-100 d-flex align-items-center justify-content-center text-center text-white px-4">
+            <div style="max-width: 800px;">
+              <h2 class="display-3 fw-bold mb-4 text-white">Department of Surgery</h2>
+              <p class="fs-4 mb-5">Training skilled surgeons through hands-on experience and innovative techniques.</p>
+              <a href="#" class="btn btn-primary btn-lg px-5 py-3">Learn More</a>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Slide 6 - Department 5 -->
+        <div class="carousel-slide" style="background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1600&q=80') center/cover no-repeat; height: 100%;">
+          <div class="slide-content h-100 d-flex align-items-center justify-content-center text-center text-white px-4">
+            <div style="max-width: 800px;">
+              <h2 class="display-3 fw-bold mb-4 text-white">Department of Radiology</h2>
+              <p class="fs-4 mb-5">Pioneering imaging techniques and training radiologists for the future of medicine.</p>
+              <a href="#" class="btn btn-primary btn-lg px-5 py-3">Learn More</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Radio Controls -->
+      <div class="carousel-controls text-center mt-4">
+        <input type="radio" name="carousel-radio" id="radio1" class="carousel-radio" checked>
+        <label for="radio1" class="mx-2"></label>
+        
+        <input type="radio" name="carousel-radio" id="radio2" class="carousel-radio">
+        <label for="radio2" class="mx-2"></label>
+        
+        <input type="radio" name="carousel-radio" id="radio3" class="carousel-radio">
+        <label for="radio3" class="mx-2"></label>
+        
+        <input type="radio" name="carousel-radio" id="radio4" class="carousel-radio">
+        <label for="radio4" class="mx-2"></label>
+        
+        <input type="radio" name="carousel-radio" id="radio5" class="carousel-radio">
+        <label for="radio5" class="mx-2"></label>
+        
+        <input type="radio" name="carousel-radio" id="radio6" class="carousel-radio">
+        <label for="radio6" class="mx-2"></label>
+      </div>
+    </div>
+  </div>
+</section>
+<br><br>
+      <!-- Hero: End -->
+<section id="pgmeOffice" class="py-5">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <!-- Text Content - Left Column -->
+      <div class="col-lg-7">
+        <div class="pe-lg-5">
+          <h2 class="display-6 fw-bold text-primary mb-4">PGME Office</h2>
+          <div class="border-start border-3 border-primary ps-4 mb-4">
+            <p class="lead fw-normal">The Office of the Associate Dean PGME was established on June 1, 2017 under the supervision of the Associate Dean PGME.</p>
+          </div>
+          <div class="d-flex flex-column gap-3">
+            <p class="mb-0">This office coordinates with PGMI, CPSP, and Khyber Medical University to manage comprehensive training programs for:</p>
+            <ul class="list-unstyled">
+              <li class="d-flex align-items-start mb-2">
+                <i class="fas fa-check-circle text-primary mt-1 me-2"></i>
+                <span>Trainee Medical Officers (TMOs)</span>
+              </li>
+              <li class="d-flex align-items-start mb-2">
+                <i class="fas fa-check-circle text-primary mt-1 me-2"></i>
+                <span>House Officers (HOs)</span>
+              </li>
+              <li class="d-flex align-items-start mb-2">
+                <i class="fas fa-check-circle text-primary mt-1 me-2"></i>
+                <span>Rehab Interns</span>
+              </li>
+              <li class="d-flex align-items-start">
+                <i class="fas fa-check-circle text-primary mt-1 me-2"></i>
+                <span>KMU students</span>
+              </li>
+            </ul>
+            <p>Our office oversees the complete trainee lifecycle from induction to relieving, including clinical placements, academic programming, financial administration, and HRMIS record management.</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Card - Right Column -->
+     <div class="col-lg-4">
+  <div class="card h-100 border-0 shadow overflow-hidden" style="max-width: 400px; margin: auto;">
+    <div class="card-img-top overflow-hidden" style="height: 260px; background-color: #f8f9fa;">
+      <img src="../../assets/img/RAIAAA.png" class="w-100 h-100 object-fit-cover" alt="Dr. Riaz Ahmed Khan Afridi">
+    </div>
+    <div class="card-body text-center px-3 py-3">
+      <h6 class="card-title fw-bold mb-1" style="font-size: 1.1rem;">Dr. Riaz Ahmed Khan Afridi</h6>
+      <p class="text-uppercase text-muted small mb-2" style="font-size: 0.75rem;">Associate Dean PGME</p>
+      <hr class="mx-auto w-25 my-2">
+      <div class="team-contact">
+        <p class="text-muted small mb-1"><i class="fas fa-phone-alt me-2"></i>+123 456 7890</p>
+        <p class="text-muted small mb-0"><i class="fas fa-envelope me-2"></i>pgme@example.edu.pk</p>
+      </div>
+    </div>
+    <div class="card-footer bg-transparent border-0 py-2">
+      <div class="d-flex justify-content-center gap-3">
+        <a href="#" class="text-primary"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" class="text-primary"><i class="fab fa-twitter"></i></a>
+        <a href="#" class="text-primary"><i class="fas fa-globe"></i></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+    </div>
+  </div>
+</section>
+
+<br><br> <br>
+ <div class="container py-4 mt-4">
+        <!-- <h2 class="text-center mb-4">Graduate Medical Education Office Expectations</h2> -->
+        
+        <div class="content-container">
+            <div class="row">
+                <!-- Left Column -->
+                <div class="col-md-6" id="trainee">
+                    <h4 class="section-title1122">Trainee Expectations</h4>
+                    <div class="accordion" id="leftAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">
+                                    Professional Conduct
+                                </button>
+                            </h2>
+                            <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#leftAccordion">
+                                <div class="accordion-body">
+                                    <ul class="expectations-list">
+                                        <li>Be punctual during the whole training</li>
+                                        <li>Follow hospital rules and policies</li>
+                                        <li>Maintain discipline</li>
+                                        <li>Be professional with proper dressing during duty hours</li>
+                                        <li>Give respect to seniors</li>
+                                        <li>Be honest</li>
+                                        <li>Be focused</li>
+                                        <li>Be obligated to seniors</li>
+                                        <li>Maintain regularity</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+                                    Patient Interaction
+                                </button>
+                            </h2>
+                            <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#leftAccordion">
+                                <div class="accordion-body">
+                                    <ul class="expectations-list">
+                                        <li>Respond patiently to the patient's queries</li>
+                                        <li>Alleviate patient concerns</li>
+                                        <li>Counsel patients suffering from complicated illness</li>
+                                        <li>Understand how to deliver bad news</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right Column -->
+                <div class="col-md-6 " id="Objectives">
+                    <h4 class="section-title1122">Program Objectives</h4>
+                    <div class="accordion" id="rightAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree">
+                                    Training Objectives
+                                </button>
+                            </h2>
+                            <div id="collapseThree" class="accordion-collapse collapse show" data-bs-parent="#rightAccordion">
+                                <div class="accordion-body">
+                                    <ul class="expectations-list">
+                                        <li>Induction on Merit</li>
+                                        <li>Equal Allocation of the trainees</li>
+                                        <li>Facilitate to acquire up-to-date skills & knowledge</li>
+                                        <li>Impart good ethics & professionalism</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour">
+                                    Supervisor Expectations
+                                </button>
+                            </h2>
+                            <div id="collapseFour" class="accordion-collapse collapse" data-bs-parent="#rightAccordion">
+                                <div class="accordion-body">
+                                    <ul class="expectations-list">
+                                        <li>Carefully observe trainee performance and point out deficiencies</li>
+                                        <li>Sign activities done by trainees on the same day</li>
+                                        <li>Give constructive feedback and document improvements</li>
+                                        <li>Observe progression along the competency scale:
+                                            <ol>
+                                                <li>Observing</li>
+                                                <li>Assisting</li>
+                                                <li>Doing under supervision</li>
+                                                <li>Doing independently</li>
+                                            </ol>
+                                        </li>
+                                        <li>Clinical competencies may be improvised on Supervising Consultant's discretion</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+      <!-- Useful features: Start -->
+      <!-- <section id="landingFeatures" class="section-py landing-features">
+        <div class="container">
+          <h6 class="text-center d-flex justify-content-center align-items-center mb-6">
+            <img
+              src="../../assets/img/front-pages/icons/section-tilte-icon.png"
+              alt="section title icon"
+              class="me-3" />
+            <span class="text-uppercase">Useful features</span>
+          </h6>
+          <h5 class="text-center mb-2">
+            <span class="display-5 fs-4 fw-bold">Everything you need</span> to start your next project
+          </h5>
+          <p class="text-center fw-medium mb-4 mb-md-12">
+            Not just a set of tools, the package includes ready-to-deploy conceptual application.
+          </p>
+          <div class="features-icon-wrapper row gx-0 gy-12 gx-sm-6 mt-n4 mt-sm-0">
+            <div class="col-lg-4 col-sm-6 text-center features-icon-box">
+              <div class="features-icon mb-4">
+                <img src="../../assets/img/front-pages/icons/laptop-charging.png" alt="laptop charging" />
+              </div>
+              <h5 class="mb-2">Quality Code</h5>
+              <p class="features-icon-description">
+                Code structure that all developers will easily understand and fall in love with.
+              </p>
+            </div>
+            <div class="col-lg-4 col-sm-6 text-center features-icon-box">
+              <div class="features-icon mb-4">
+                <img src="../../assets/img/front-pages/icons/transition-up.png" alt="transition up" />
+              </div>
+              <h5 class="mb-2">Continuous Updates</h5>
+              <p class="features-icon-description">
+                Free updates for the next 12 months, including new demos and features.
+              </p>
+            </div>
+            <div class="col-lg-4 col-sm-6 text-center features-icon-box">
+              <div class="features-icon mb-4">
+                <img src="../../assets/img/front-pages/icons/edit.png" alt="edit" />
+              </div>
+              <h5 class="mb-2">Stater-Kit</h5>
+              <p class="features-icon-description">
+                Start your project quickly without having to remove unnecessary features.
+              </p>
+            </div>
+            <div class="col-lg-4 col-sm-6 text-center features-icon-box">
+              <div class="features-icon mb-4">
+                <img src="../../assets/img/front-pages/icons/3d-select-solid.png" alt="3d select solid" />
+              </div>
+              <h5 class="mb-2">API Ready</h5>
+              <p class="features-icon-description">
+                Just change the endpoint and see your own data loaded within seconds.
+              </p>
+            </div>
+            <div class="col-lg-4 col-sm-6 text-center features-icon-box">
+              <div class="features-icon mb-4">
+                <img src="../../assets/img/front-pages/icons/lifebelt.png" alt="lifebelt" />
+              </div>
+              <h5 class="mb-2">Excellent Support</h5>
+              <p class="features-icon-description">An easy-to-follow doc with lots of references and code examples.</p>
+            </div>
+            <div class="col-lg-4 col-sm-6 text-center features-icon-box">
+              <div class="features-icon mb-4">
+                <img src="../../assets/img/front-pages/icons/google-docs.png" alt="google docs" />
+              </div>
+              <h5 class="mb-2">Well Documented</h5>
+              <p class="features-icon-description">An easy-to-follow doc with lots of references and code examples.</p>
+            </div>
+          </div>
+        </div>
+      </section> -->
+      <!-- Useful features: End -->
+
+            <!-- Standard Plan: End -->
+          </div>
+        </div>
+      <!-- </section> --> 
+<section id="programs" class="section-py ">
+        <div class="container">
+            <div class="section-header text-center mb-5">
+                <h2 class="section-title">Fresh Induction</h2>
+                <p class="text-muted">Join our prestigious medical education programs</p>
+            </div>
+            
+            <div class="row g-4">
+                <!-- FCPS Card -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card program-card h-100 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <div class="icon-container">
+                                <i class="fas fa-stethoscope"></i>
+                            </div>
+                            <h5 class="card-title mb-2">FCPS Program</h5>
+                            <p class="card-subtitle text-muted mb-3">Fellowship of College of Physicians & Surgeons</p>
+                            <hr>
+                            <ul class="list-unstyled text-start mb-4">
+                                <li class="mb-2"><i class="fas fa-check"></i> 4 years duration</li>
+                                <li class="mb-2"><i class="fas fa-check"></i> MBBS required</li>
+                                <li class="mb-2"><i class="fas fa-check"></i> National certification</li>
+                            </ul>
+                            <a href="./form.html" class="btn btn-program w-100 mt-2 text-primary" >Apply Now</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- MCPS Card -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card program-card h-100 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <div class="icon-container">
+                                <i class="fas fa-user-md"></i>
+                            </div>
+                            <h5 class="card-title mb-2">MCPS Program</h5>
+                            <p class="card-subtitle text-muted mb-3">Membership of College of Physicians & Surgeons</p>
+                            <hr>
+                            <ul class="list-unstyled text-start mb-4">
+                                <li class="mb-2"><i class="fas fa-check"></i> 2 years duration</li>
+                                <li class="mb-2"><i class="fas fa-check"></i> MBBS required</li>
+                                <li class="mb-2"><i class="fas fa-check"></i> Basic specialty</li>
+                            </ul>
+                            <a href="./form.html" class="btn btn-program w-100 mt-2 text-primary">Apply Now</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- DA Card -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card program-card h-100 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <div class="icon-container">
+                                <i class="fas fa-procedures"></i>
+                            </div>
+                            <h5 class="card-title mb-2">DA Program</h5>
+                            <p class="card-subtitle text-muted mb-3">Diploma in Anesthesia</p>
+                            <hr>
+                            <ul class="list-unstyled text-start mb-4">
+                                <li class="mb-2"><i class="fas fa-check"></i> 2 years duration</li>
+                                <li class="mb-2"><i class="fas fa-check"></i> MBBS required</li>
+                                <li class="mb-2"><i class="fas fa-check"></i> Anesthesia specialty</li>
+                            </ul>
+                            <a href="./form.html" class="btn btn-program w-100 mt-2 text-primary">Apply Now</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Fellowship Card -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card program-card h-100 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <div class="icon-container">
+                                <i class="fas fa-heartbeat"></i>
+                            </div>
+                            <h5 class="card-title mb-2">Fellowship</h5>
+                            <p class="card-subtitle text-muted mb-3">Clinical Fellowship Program</p>
+                            <hr>
+                            <ul class="list-unstyled text-start mb-4">
+                                <li class="mb-2"><i class="fas fa-check"></i> 2 years duration</li>
+                                <li class="mb-2"><i class="fas fa-check"></i> FCPS/MCPS required</li>
+                                <li class="mb-2"><i class="fas fa-check"></i> Sub-specialty</li>
+                            </ul>
+                            <a href="./form.html" class="btn btn-program w-100 mt-2 text-primary">Apply Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="section-py">
+        <div class="container">
+            <div class="section-header text-center mb-5">
+                <h6 class="section-subtitle">Our Leadership Team</h6>
+                <h2 class="section-title">Meet Our Experts</h2>
+                <p class="text-muted">Experienced professionals guiding your medical education</p>
+            </div>
+            
+            <div class="row g-4">
+                <!-- Card 1 -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card team-card h-100 shadow-sm">
+                        <div class="card-img-container">
+                            <img src="https://via.placeholder.com/300x300?text=Dr.+Ameer+Muhammad" class="card-img-top" alt="Dr. Ameer Muhammad">
+                        </div>
+                        <div class="card-body text-center p-4">
+                            <h5 class="card-title mb-1">Dr. Ameer Muhammad</h5>
+                            <p class="card-text text-primary mb-3">Dean</p>
+                            <div class="team-contact">
+                                <p class="text-muted small mb-0">dean@example.com</p>
+                                <p class="text-muted small">+123 456 7890</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Card 2 -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card team-card h-100 shadow-sm">
+                        <div class="card-img-container">
+                            <img src="https://via.placeholder.com/300x300?text=Dr.+Abrar+Khan" class="card-img-top" alt="Dr. Muhammad Abrar Khan">
+                        </div>
+                        <div class="card-body text-center p-4">
+                            <h5 class="card-title mb-1">Dr. Muhammad Abrar Khan</h5>
+                            <p class="card-text text-primary mb-3">Hospital Director</p>
+                            <div class="team-contact">
+                                <p class="text-muted small mb-0">director@example.com</p>
+                                <p class="text-muted small">+123 456 7891</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Card 3 -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card team-card h-100 shadow-sm">
+                        <div class="card-img-container">
+                            <img src="https://via.placeholder.com/300x300?text=Dr.+Zafar+Mehmood" class="card-img-top" alt="Dr. Zafar Mehmood">
+                        </div>
+                        <div class="card-body text-center p-4">
+                            <h5 class="card-title mb-1">Dr. Zafar Mehmood</h5>
+                            <p class="card-text text-primary mb-3">Medical Director</p>
+                            <div class="team-contact">
+                                <p class="text-muted small mb-0">medical@example.com</p>
+                                <p class="text-muted small">+123 456 7892</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Card 4 -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card team-card h-100 shadow-sm">
+                        <div class="card-img-container">
+                            <img src="https://via.placeholder.com/300x300?text=Tariq+Khan" class="card-img-top" alt="Tariq Khan">
+                        </div>
+                        <div class="card-body text-center p-4">
+                            <h5 class="card-title mb-1">Tariq Khan</h5>
+                            <p class="card-text text-primary mb-3">Assoc Hospital Director</p>
+                            <div class="team-contact">
+                                <p class="text-muted small mb-0">assoc@example.com</p>
+                                <p class="text-muted small">+123 456 7893</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+      <!-- Fun facts: Start -->
+    <section id="landingFunFacts" class="section-py landing-fun-facts py-12 my-4">
+  <div class="container">
+    <div class="row gx-0 gy-5 gx-sm-6">
+      <h2 class="text-start fw-bold mb-5 ml-4 display-6 text-primary">
+  LRH Medical Training Achievements
+</h2>
+
+      <!-- Trained Professionals -->
+      <div class="col-md-3 col-sm-6 text-center">
+        
+        <span class="badge rounded-pill bg-label-hover-primary fun-facts-icon mb-4 p-4">
+          <i class="ri-user-2-line ri-42px"></i>
+        </span>
+        <h2 class="fw-bold mb-0 fun-facts-text">3,500+</h2>
+        <h6 class="mb-0 text-body">Trained Professionals</h6>
+      </div>
+
+      <!-- Hours of Lectures -->
+      <div class="col-md-3 col-sm-6 text-center">
+        <span class="badge rounded-pill bg-label-hover-success fun-facts-icon mb-4 p-4">
+          <i class="ri-time-line ri-42px"></i>
+        </span>
+        <h2 class="fw-bold mb-0 fun-facts-text">12,000+</h2>
+        <h6 class="mb-0 text-body">Lecture Hours Delivered</h6>
+      </div>
+
+      <!-- Specializations Offered -->
+      <div class="col-md-3 col-sm-6 text-center">
+        <span class="badge rounded-pill bg-label-hover-warning fun-facts-icon mb-4 p-4">
+          <i class="ri-stethoscope-line ri-42px"></i>
+        </span>
+        <h2 class="fw-bold mb-0 fun-facts-text">18+</h2>
+        <h6 class="mb-0 text-body">Specializations Offered</h6>
+      </div>
+
+      <!-- Success Rate -->
+      <div class="col-md-3 col-sm-6 text-center">
+        <span class="badge rounded-pill bg-label-hover-info fun-facts-icon mb-4 p-4">
+          <i class="ri-shield-check-line ri-42px"></i>
+        </span>
+        <h2 class="fw-bold mb-0 fun-facts-text">98%</h2>
+        <h6 class="mb-0 text-body">Success Rate</h6>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+      <!-- Fun facts: End -->
+
+    
+
+      <!-- CTA: Start -->
+
+
+      <!-- CTA: End -->
+
+      <!-- Contact Us: Start -->
+ <section id="landingContact" class="section-py bg-body landing-contact">
+  <div class="container bg-icon-left position-relative">
+    <!-- Background Icon -->
+  
+
+    <!-- Section Heading -->
+    <h6 class="text-center d-flex justify-content-center align-items-center mb-4">
+      
+      <span class="text-uppercase">Contact Us</span>
+    </h6>
+    <h5 class="text-center mb-2">
+      <span class="display-5 fs-3 fw-bold">Let’s Work</span> Together
+    </h5>
+    <p class="text-center fw-medium mb-5">Any question or remark? Just send us a message – we’d love to hear from you.</p>
+
+    <!-- Contact Row -->
+    <div class="row gy-5">
+      
+      <!-- Contact Info Card -->
+      <div class="col-lg-5">
+        <div class="card h-100 border-0 shadow-sm">
+          <div class="bg-primary text-white rounded-4 card-body p-5">
+            <p class="fw-semibold text-white-50 mb-1">Get in Touch</p>
+            <h4 class="fw-bold text-white mb-4">Let our experts assist you</h4>
+          
+            <p>
+              Whether it’s about <strong>FCPS, MCPS, DA</strong> or <strong>Fellowship training</strong> — we’re here to provide expert guidance.
+              Your journey starts with a message.
+            </p>
+            <div class="mt-4">
+              <p class="mb-1"><i class="fas fa-envelope me-2"></i>support@medicaltraining.org</p>
+              <p><i class="fas fa-phone me-2"></i>+92 300 1234567</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="col-lg-7">
+        <div class="card border-0 shadow-sm rounded-4">
+          <div class="card-body p-5">
+            <h5 class="mb-4 fw-bold">Share Your Ideas or Questions</h5>
+            <form>
+              <div class="row g-4">
+                <!-- Full Name -->
+                <div class="col-md-6">
+                  <div class="form-floating">
+                    <input type="text" class="form-control" id="contact-name" placeholder="Full Name" />
+                    <label for="contact-name">Full Name</label>
+                  </div>
+                </div>
+
+                <!-- Email -->
+                <div class="col-md-6">
+                  <div class="form-floating">
+                    <input type="email" class="form-control" id="contact-email" placeholder="Email" />
+                    <label for="contact-email">Email Address</label>
+                  </div>
+                </div>
+
+                <!-- Subject -->
+                <div class="col-12">
+                  <div class="form-floating">
+                    <input type="text" class="form-control" id="contact-subject" placeholder="Subject" />
+                    <label for="contact-subject">Subject</label>
+                  </div>
+                </div>
+
+                <!-- Message -->
+                <div class="col-12">
+                  <div class="form-floating">
+                    <textarea class="form-control" placeholder="Leave a message" id="contact-message" style="height: 200px;"></textarea>
+                    <label for="contact-message">Your Message</label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Submit Button -->
+              <div class="text-end mt-4">
+                <button type="submit" class="btn btn-primary btn-lg px-4 rounded-pill">
+                  <i class="fas fa-paper-plane me-2"></i>Send Message
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+</section>
+
+      <!-- Contact Us: End -->
+    </div>
+
+    <!-- / Sections:End -->
+
+    <!-- Footer: Start -->
+  <footer class="landing-footer bg-light text-dark">
+  <div class="footer-top position-relative overflow-hidden py-5">
+    <img
+      src="../../assets/img/front-pages/backgrounds/footer-bg.png"
+      alt="footer bg"
+      class="footer-bg banner-bg-img" />
+    <div class="container position-relative">
+      <div class="row gx-0 gy-5 gx-sm-6 gx-lg-12">
+        <!-- Logo & Description -->
+        <div class="col-lg-5">
+          <a href="landing-page.html" class="d-flex align-items-center gap-3 mb-4">
+            <img src="../../assets/img/lrhimage.png" alt="Logo" style="height: 60px;" />
+            <span class="fw-bold fs-5 text-primary">Department of Medical Education</span>
+          </a>
+          <p class="footer-text text-muted">
+            Empowering healthcare professionals through structured FCPS, MCPS, DA, and Fellowship training programs at Lady Reading Hospital.
+          </p>
+          <form class="mt-4">
+            <div class="d-flex gap-3">
+              <input type="email" class="form-control bg-transparent border rounded" placeholder="Enter your email" />
+              <button type="submit" class="btn btn-primary">Subscribe</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="col-lg-2 col-md-4 col-sm-6">
+          <h6 class="footer-title mb-4 text-primary">Quick Links</h6>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="#landingHero" class="footer-link text-dark">Home</a></li>
+            <li class="mb-2"><a href="#landingFeatures" class="footer-link text-dark">Programs</a></li>
+            <li class="mb-2"><a href="#landingTeam" class="footer-link text-dark">Staff</a></li>
+            <li class="mb-2"><a href="#landingContact" class="footer-link text-dark">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Training Programs -->
+        <div class="col-lg-2 col-md-4 col-sm-6">
+          <h6 class="footer-title mb-4 text-primary">Programs</h6>
+          <ul class="list-unstyled">
+            <li class="mb-2">FCPS Training</li>
+            <li class="mb-2">MCPS Program</li>
+            <li class="mb-2">Diploma in Anesthesia (DA)</li>
+            <li class="mb-2">Fellowship Programs</li>
+          </ul>
+        </div>
+
+        <!-- Contact & App -->
+        <div class="col-lg-3 col-md-4">
+          <h6 class="footer-title mb-4 text-primary">Get in Touch</h6>
+          <p class="mb-1"><i class="ri-mail-line me-2"></i>mededu@lrh.edu.pk</p>
+          <p class="mb-4"><i class="ri-phone-line me-2"></i>+92 91 9211928</p>
+          <h6 class="footer-title mb-3 text-primary">Mobile Access</h6>
+          <a href="#" class="d-inline-block mb-2"><img src="../../assets/img/front-pages/landing-page/apple-icon.png" alt="App Store" /></a>
+          <a href="#"><img src="../../assets/img/front-pages/landing-page/google-play-icon.png" alt="Google Play" /></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Footer -->
+  <div class="footer-bottom bg-primary text-white py-4">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center">
+      <span>&copy; <script>document.write(new Date().getFullYear())</script> Department of Medical Education, LRH. All rights reserved.</span>
+      <div>
+        <a href="#" class="text-white me-3"><i class="ri-facebook-circle-fill"></i></a>
+        <a href="#" class="text-white me-3"><i class="ri-twitter-fill"></i></a>
+        <a href="#" class="text-white"><i class="ri-instagram-line"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+    <!-- Footer: End -->
+
+    <!-- Core JS -->
+    <!-- build:js assets/vendor/js/core.js -->
+    <script src="../../assets/vendor/libs/popper/popper.js"></script>
+    <script src="../../assets/vendor/js/bootstrap.js"></script>
+    <script src="../../assets/vendor/libs/node-waves/node-waves.js"></script>
+
+    <!-- endbuild -->
+
+    <!-- Vendors JS -->
+    <script src="../../assets/vendor/libs/nouislider/nouislider.js"></script>
+    <script src="../../assets/vendor/libs/swiper/swiper.js"></script>
+
+    <!-- Main JS -->
+    <script src="../../assets/js/front-main.js"></script>
+
+    <!-- Page JS -->
+    <script src="../../assets/js/front-page-landing.js"></script>
+  </body>
+</html>

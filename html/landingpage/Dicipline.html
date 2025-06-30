@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disciplinary Action Management</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #407fb9;
+            --secondary: #6c757d;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --info: #17a2b8;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+        }
+        
+        .card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        
+        .card-header {
+            background-color: var(--primary);
+            color: white;
+            font-weight: 600;
+            border-radius: 10px 10px 0 0 !important;
+        }
+        
+        .action-card {
+            border-left: 4px solid var(--warning);
+            transition: all 0.3s;
+            height: 100%;
+        }
+        
+        .action-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .status-badge {
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.35rem 0.75rem;
+            border-radius: 50px;
+        }
+        
+        .status-pending {
+            background-color: rgba(255, 193, 7, 0.2);
+            color: #b38a00;
+        }
+        
+        .status-resolved {
+            background-color: rgba(40, 167, 69, 0.1);
+            color: var(--success);
+        }
+        
+        .status-warning {
+            background-color: rgba(220, 53, 69, 0.1);
+            color: var(--danger);
+        }
+        
+        .action-btn {
+            width: 100%;
+            margin-bottom: 8px;
+        }
+        
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 10px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: #e9ecef;
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-bottom: 20px;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -30px;
+            top: 5px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            border: 4px solid white;
+        }
+        
+        .document-preview {
+            border: 1px dashed #dee2e6;
+            border-radius: 8px;
+            padding: 15px;
+            background-color: #f8f9fa;
+        }
+        
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            
+            body {
+                background-color: white;
+                font-size: 12px;
+            }
+            
+            .card {
+                box-shadow: none;
+                border: 1px solid #dee2e6;
+            }
+        }
+    </style>
+</head>
+<body>
+      <nav class="navbar navbar-expand-lg navbar-medical sticky-top bg-white">
+  <div class="container-fluid px-4 px-xl-5">
+    <!-- Enhanced Brand Logo with Medical Ribbon -->
+    <a href="landing-page.html" class="navbar-brand d-flex align-items-center nav-brand-box">
+      <div class="position-relative me-3">
+        <img src="../../assets/img/lrhimage.png" alt="Hospital Logo" style="height: 50px; width: auto; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1))">
+      </div>
+      <div class="d-flex flex-column">
+        <span class="h6 mb-0" style="background: linear-gradient(135deg, #0077b6, #2249a4); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 700;">Department of Medical Education</span>
+        <span class="small" style="color: #4a5568;">Excellence in Medical Training</span>
+      </div>
+    </a>
+
+    <!-- Mobile Toggler with Animation -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-expanded="false">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Main Navigation -->
+    <div class="collapse navbar-collapse" id="mainNavbar">
+      <ul class="navbar-nav ms-auto align-items-center">
+      
+        
+        <!-- Resources Link -->
+       
+        <!-- User Dropdown with Avatar -->
+        <li class="nav-item dropdown ms-3">
+          <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="userDropdown" data-bs-toggle="dropdown">
+            <div class="position-relative">
+              <img src="../../assets/img/RAIAAA.png" alt="User" class="rounded-circle" width="36" height="36">
+              <span class="position-absolute bottom-0 end-0 p-1 bg-success border border-2 border-white rounded-circle"></span>
+            </div>
+            <span class="ms-2 d-none d-lg-inline">Account</span>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="./profile.html"><i class="ri-user-line me-2"></i> Profile</a></li>
+            <li><a class="dropdown-item" href="#"><i class="ri-settings-3-line me-2"></i> Settings</a></li>
+            <li><a class="dropdown-item" href="./register.html"><i class="ri-user-add-line me-2"></i> Register</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="#"><i class="ri-logout-box-line me-2"></i> Logout</a></li>
+          </ul>
+        </li>
+        
+        <!-- Apply Button with Animation -->
+        <li class="nav-item ms-3">
+          <a href="./register.html" class="btn btn-apply rounded-pill">
+            <i class="ri-user-line me-2"></i>Apply Now
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+    <div class="container py-4">
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <h3 class="fw-bold text-primary">Disciplinary Action Management</h3>
+                <p class="text-muted">Track and manage disciplinary cases</p>
+            </div>
+            <div class="col-md-6 d-flex align-items-center justify-content-end">
+                <button class="btn btn-primary no-print" data-bs-toggle="modal" data-bs-target="#newCaseModal">
+                    <i class="fas fa-plus me-2"></i> New Case
+                </button>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Active Disciplinary Cases</h5>
+                <div class="no-print">
+                    <button class="btn btn-sm btn-outline-secondary" id="printAllBtn">
+                        <i class="fas fa-print me-1"></i> Print All
+                    </button>
+                </div>
+            </div>
+            <div class="card-body">
+                <!-- Explanation Section -->
+                <div class="mb-4">
+                    <h6 class="fw-bold mb-3"><i class="fas fa-comment-dots text-primary me-2"></i> Explanation Requests</h6>
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <div class="card h-100 action-card">
+                                <div class="card-body">
+                                    <h5 class="card-title">Case #DC-2025-001</h5>
+                                    <p class="card-text text-muted small">Attendance Policy Violation</p>
+                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                        <span class="badge bg-secondary text-white">Pending</span>
+                                        <span class="text-muted small">15 Jun 2025</span>
+                                    </div>
+                                    <div class="document-preview mb-3">
+                                        <i class="fas fa-file-pdf text-danger me-2"></i>
+                                        <span>Explanation_Request.pdf</span>
+                                    </div>
+                                    <div class="d-grid gap-2">
+                                        <button class="btn btn-sm btn-outline-primary action-btn" data-bs-toggle="modal" data-bs-target="#uploadExplanationModal">
+                                            <i class="fas fa-upload me-1"></i> Upload Explanation
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-info action-btn">
+                                            <i class="fas fa-envelope me-1"></i> Email to PGR
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="card h-100 action-card">
+                                <div class="card-body">
+                                    <h5 class="card-title">Case #DC-2025-002</h5>
+                                    <p class="card-text text-muted small">Professional Conduct</p>
+                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                        <span class="badge bg-success text-white">Resolved</span>
+                                        <span class="text-muted small">10 Jun 2025</span>
+                                    </div>
+                                    <div class="document-preview mb-3">
+                                        <i class="fas fa-file-word text-primary me-2"></i>
+                                        <span>Explanation_Response.docx</span>
+                                    </div>
+                                    <div class="d-grid gap-2">
+                                        <button class="btn btn-sm btn-outline-secondary action-btn">
+                                            <i class="fas fa-eye me-1"></i> View Reply
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-success action-btn">
+                                            <i class="fas fa-check me-1"></i> Mark Complete
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="card h-100 action-card">
+                                <div class="card-body">
+                                    <h5 class="card-title">Case #DC-2025-003</h5>
+                                    <p class="card-text text-muted small">Patient Privacy Concern</p>
+                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                        <span class="badge bg-warning text-dark">Warning Issued</span>
+                                        <span class="text-muted small">5 Jun 2025</span>
+                                    </div>
+                                    <div class="document-preview mb-3">
+                                        <i class="fas fa-file-alt text-secondary me-2"></i>
+                                        <span>Warning_Notice.txt</span>
+                                    </div>
+                                    <div class="d-grid gap-2">
+                                        <button class="btn btn-sm btn-outline-danger action-btn">
+                                            <i class="fas fa-exclamation-triangle me-1"></i> Appeal
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-secondary action-btn">
+                                            <i class="fas fa-history me-1"></i> View History
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Warning Section -->
+                <div class="mb-4">
+                    <h6 class="fw-bold mb-3"><i class="fas fa-exclamation-triangle text-warning me-2"></i> Warning Notices</h6>
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Case ID</th>
+                                    <th>Issue Type</th>
+                                    <th>Date Issued</th>
+                                    <th>Status</th>
+                                    <th>Action Taken</th>
+                                    <th class="no-print">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>WN-2025-001</td>
+                                    <td>Professional Conduct</td>
+                                    <td>15 Jun 2025</td>
+                                    <td><span class="status-badge status-pending">Pending Response</span></td>
+                                    <td>Verbal Warning</td>
+                                    <td class="no-print">
+                                        <button class="btn btn-sm btn-outline-primary me-1" data-bs-toggle="modal" data-bs-target="#uploadWarningResponseModal">
+                                            <i class="fas fa-upload"></i> Upload
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-info">
+                                            <i class="fas fa-envelope"></i> Email PGN
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>WN-2025-002</td>
+                                    <td>Attendance</td>
+                                    <td>10 Jun 2025</td>
+                                    <td><span class="status-badge status-resolved">Resolved</span></td>
+                                    <td>Written Warning</td>
+                                    <td class="no-print">
+                                        <button class="btn btn-sm btn-outline-secondary me-1">
+                                            <i class="fas fa-eye"></i> View
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-success">
+                                            <i class="fas fa-check"></i> Close
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>WN-2025-003</td>
+                                    <td>Patient Privacy</td>
+                                    <td>5 Jun 2025</td>
+                                    <td><span class="status-badge status-warning">Escalated</span></td>
+                                    <td>Formal Warning</td>
+                                    <td class="no-print">
+                                        <button class="btn btn-sm btn-outline-danger me-1">
+                                            <i class="fas fa-exclamation-triangle"></i> Appeal
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-warning">
+                                            <i class="fas fa-file-alt"></i> Docs
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Cross/Unice Microder Section -->
+             <!-- Add this section below the Warning section in your existing code -->
+<div class="mb-4">
+    <h6 class="fw-bold mb-3"><i class="fas fa-money-bill-wave text-danger me-2"></i> Unpaid Notices</h6>
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>Case ID</th>
+                    <th>Issue Type</th>
+                    <th>Amount</th>
+                    <th>Due Date</th>
+                    <th>Status</th>
+                    <th class="no-print">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>UN-2025-001</td>
+                    <td>Training Fee</td>
+                    <td>$250</td>
+                    <td>30 Jun 2025</td>
+                    <td><span class="status-badge status-pending">Pending Payment</span></td>
+                    <td class="no-print">
+                        <button class="btn btn-sm btn-outline-primary me-1" data-bs-toggle="modal" data-bs-target="#uploadPaymentProofModal">
+                            <i class="fas fa-upload"></i> Upload Proof
+                        </button>
+                        <button class="btn btn-sm btn-outline-info">
+                            <i class="fas fa-envelope"></i> Contact Finance
+                        </button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>UN-2025-002</td>
+                    <td>Equipment Fee</td>
+                    <td>$120</td>
+                    <td>15 Jun 2025</td>
+                    <td><span class="status-badge status-warning">Overdue</span></td>
+                    <td class="no-print">
+                        <button class="btn btn-sm btn-outline-danger me-1">
+                            <i class="fas fa-exclamation-triangle"></i> Appeal
+                        </button>
+                        <button class="btn btn-sm btn-outline-secondary">
+                            <i class="fas fa-print"></i> Print Invoice
+                        </button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>UN-2025-003</td>
+                    <td>Certification Fee</td>
+                    <td>$75</td>
+                    <td>10 Jul 2025</td>
+                    <td><span class="status-badge status-resolved">Paid</span></td>
+                    <td class="no-print">
+                        <button class="btn btn-sm btn-outline-success me-1">
+                            <i class="fas fa-receipt"></i> Receipt
+                        </button>
+                        <button class="btn btn-sm btn-outline-secondary">
+                            <i class="fas fa-history"></i> History
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Add this modal at the bottom of your existing modals -->
+<div class="modal fade" id="uploadPaymentProofModal" tabindex="-1" aria-labelledby="uploadPaymentProofModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-danger text-white">
+                <h5 class="modal-title" id="uploadPaymentProofModalLabel">Upload Payment Proof</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-toggle="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="mb-3">
+                        <label class="form-label">Payment Method</label>
+                        <select class="form-select">
+                            <option selected disabled>Select payment method</option>
+                            <option>Bank Transfer</option>
+                            <option>Credit Card</option>
+                            <option>Check</option>
+                            <option>Cash</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Payment Date</label>
+                        <input type="date" class="form-control">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Upload Proof Document</label>
+                        <input type="file" class="form-control">
+                        <div class="form-text">Upload receipt, transaction screenshot, or bank statement</div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Reference Number</label>
+                        <input type="text" class="form-control" placeholder="Enter payment reference number">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-danger">Submit Proof</button>
+            </div>
+        </div>
+    </div>
+</div>
+                
+                <!-- Case Timeline -->
+                <div class="mt-4">
+                    <h6 class="fw-bold mb-3"><i class="fas fa-history text-primary me-2"></i> Case Timeline</h6>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <h6>Case #DC-2025-001 Opened</h6>
+                            <p class="text-muted small">15 Jun 2025 - Attendance Policy Violation reported by Department Head</p>
+                        </div>
+                        <div class="timeline-item">
+                            <h6>Explanation Request Sent</h6>
+                            <p class="text-muted small">16 Jun 2025 - Formal explanation request emailed to trainee</p>
+                        </div>
+                        <div class="timeline-item">
+                            <h6>Response Received</h6>
+                            <p class="text-muted small">Pending - Awaiting trainee response</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- New Case Modal -->
+    <div class="modal fade" id="newCaseModal" tabindex="-1" aria-labelledby="newCaseModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title" id="newCaseModalLabel">New Disciplinary Case</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Case Type</label>
+                                <select class="form-select">
+                                    <option selected disabled>Select case type</option>
+                                    <option>Explanation Request</option>
+                                    <option>Warning Notice</option>
+                                    <option>Formal Warning</option>
+                                    <option>Performance Concern</option>
+                                    <option>Professional Conduct</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Trainee HRID</label>
+                                <input type="text" class="form-control" placeholder="Enter trainee HRID">
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Department</label>
+                                <select class="form-select">
+                                    <option selected disabled>Select department</option>
+                                    <option>Medicine</option>
+                                    <option>Surgery</option>
+                                    <option>Pediatrics</option>
+                                    <option>Gynecology</option>
+                                    <option>Emergency</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Date of Incident</label>
+                                <input type="date" class="form-control">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Issue Description</label>
+                            <textarea class="form-control" rows="3" placeholder="Describe the disciplinary issue..."></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Supporting Documents</label>
+                            <input type="file" class="form-control" multiple>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Initial Action</label>
+                            <select class="form-select">
+                                <option selected disabled>Select initial action</option>
+                                <option>Request Explanation</option>
+                                <option>Issue Verbal Warning</option>
+                                <option>Issue Written Warning</option>
+                                <option>Escalate to PGN</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary">Create Case</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upload Explanation Modal -->
+    <div class="modal fade" id="uploadExplanationModal" tabindex="-1" aria-labelledby="uploadExplanationModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title" id="uploadExplanationModalLabel">Upload Explanation</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="mb-3">
+                            <label class="form-label">Select Explanation Document</label>
+                            <input type="file" class="form-control">
+                            <div class="form-text">Upload your written explanation (PDF, DOCX, or TXT)</div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Additional Comments</label>
+                            <textarea class="form-control" rows="3" placeholder="Any additional comments..."></textarea>
+                        </div>
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" id="copyPGR">
+                            <label class="form-check-label" for="copyPGR">
+                                Send copy to PGR (Postgraduate Representative)
+                            </label>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary">Submit Explanation</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upload Warning Response Modal -->
+    <div class="modal fade" id="uploadWarningResponseModal" tabindex="-1" aria-labelledby="uploadWarningResponseModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-warning text-white">
+                    <h5 class="modal-title" id="uploadWarningResponseModalLabel">Respond to Warning Notice</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="mb-3">
+                            <label class="form-label">Response Type</label>
+                            <select class="form-select">
+                                <option selected disabled>Select response type</option>
+                                <option>Accept Warning</option>
+                                <option>Request Clarification</option>
+                                <option>Submit Appeal</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Upload Response Document</label>
+                            <input type="file" class="form-control">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Response Details</label>
+                            <textarea class="form-control" rows="3" placeholder="Provide details of your response..."></textarea>
+                        </div>
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" id="copyPGN">
+                            <label class="form-check-label" for="copyPGN">
+                                Send copy to PGN (Postgraduate Network)
+                            </label>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-warning text-white">Submit Response</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cross-Check Modal -->
+    <div class="modal fade" id="crossCheckModal" tabindex="-1" aria-labelledby="crossCheckModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title" id="crossCheckModalLabel">Cross-Check Disciplinary Cases</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i>
+                        This will compare your disciplinary cases with the imported Microder data for consistency.
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Select Cases to Cross-Check</label>
+                        <select multiple class="form-select" size="5">
+                            <option selected>Case #DC-2025-001 - Attendance Policy Violation</option>
+                            <option selected>Case #DC-2025-002 - Professional Conduct</option>
+                            <option selected>Case #DC-2025-003 - Patient Privacy Concern</option>
+                            <option>WN-2025-001 - Professional Conduct</option>
+                            <option>WN-2025-002 - Attendance</option>
+                        </select>
+                        <div class="form-text">Hold Ctrl/Cmd to select multiple items</div>
+                    </div>
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" id="includeHistorical">
+                        <label class="form-check-label" for="includeHistorical">
+                            Include historical cases (past 6 months)
+                        </label>
+                    </div>
+                    <div class="progress mb-3" style="height: 20px;">
+                        <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" style="width: 0%" id="crossCheckProgress"></div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="startCrossCheck">Start Cross-Check</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Print functionality
+        document.getElementById('printAllBtn').addEventListener('click', function() {
+            window.print();
+        });
+        
+        // Simulate cross-check progress
+        document.getElementById('startCrossCheck').addEventListener('click', function() {
+            const progressBar = document.getElementById('crossCheckProgress');
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += 5;
+                progressBar.style.width = progress + '%';
+                progressBar.textContent = progress + '%';
+                
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    progressBar.classList.remove('progress-bar-animated');
+                    progressBar.classList.remove('progress-bar-striped');
+                    progressBar.classList.add('bg-success');
+                    alert('Cross-check completed successfully!');
+                }
+            }, 200);
+        });
+    </script>
+</body>
+</html>

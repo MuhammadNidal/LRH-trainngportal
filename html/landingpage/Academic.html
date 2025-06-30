@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Department Academic Report</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #407fb9;
+            --secondary: #f8f9fa;
+            --text-dark: #212529;
+            --text-light: #6c757d;
+            --border: #e9ecef;
+            --success: #28a745;
+            --danger: #dc3545;
+            --warning: #ffc107;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f5f7fa;
+            color: #4a5568;
+        }
+        
+        .card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card-header {
+            background-color: var(--primary);
+            color: white;
+            font-weight: 500;
+            padding: 1rem;
+            border-bottom: none;
+        }
+        
+        .nav-pills .nav-link.active {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .nav-pills .nav-link {
+            color: var(--text-dark);
+            font-weight: 500;
+            border-radius: 6px;
+            padding: 0.5rem 1rem;
+            transition: all 0.3s;
+        }
+        
+        .nav-pills .nav-link:hover {
+            background-color: rgba(64, 127, 185, 0.1);
+        }
+        
+        .status-badge {
+            font-size: 0.75rem;
+            font-weight: 500;
+            padding: 0.3rem 0.7rem;
+            border-radius: 50px;
+            text-transform: uppercase;
+        }
+        
+        .status-scheduled { background-color: rgba(13, 110, 253, 0.1); color: #0d6efd; }
+        .status-completed { background-color: rgba(25, 135, 84, 0.1); color: var(--success); }
+        .status-pending { background-color: rgba(255, 193, 7, 0.2); color: #b38a00; }
+        .status-cancelled { background-color: rgba(220, 53, 69, 0.1); color: var(--danger); }
+        
+        .search-box {
+            position: relative;
+        }
+        
+        .search-box .form-control {
+            padding-left: 2.5rem;
+            border-radius: 50px;
+            border: 1px solid #e2e8f0;
+            height: 40px;
+        }
+        
+        .search-box i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+        }
+        
+        .table th {
+            background-color: var(--primary);
+            color: white;
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            padding: 0.8rem;
+            vertical-align: middle;
+        }
+        
+        .table td {
+            padding: 0.8rem;
+            vertical-align: middle;
+            border-top: 1px solid #edf2f7;
+        }
+        
+        .department-medicine { border-left: 4px solid #4ba386; }
+        .department-surgical { border-left: 4px solid #5e72e4; }
+        .department-gynecology { border-left: 4px solid #f5365c; }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            padding: 0.5rem 1rem;
+            font-weight: 500;
+            border-radius: 6px;
+        }
+        
+        .btn-primary:hover {
+            background-color: #346a9d;
+            border-color: #346a9d;
+            transform: translateY(-1px);
+        }
+        
+        .print-btn {
+            background-color: #6c757d;
+            border-color: #6c757d;
+            color: white;
+        }
+        
+        .print-btn:hover {
+            background-color: #5a6268;
+            border-color: #545b62;
+        }
+        
+        .filter-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .department-filter .btn {
+            margin-right: 6px;
+            margin-bottom: 6px;
+        }
+        
+        .print-header {
+            display: none;
+        }
+        
+        @media print {
+            body * { visibility: hidden; }
+            .print-section, .print-section * { visibility: visible; }
+            .print-section { position: absolute; left: 0; top: 0; width: 100%; }
+            .print-header { 
+                display: block; 
+                text-align: center; 
+                margin-bottom: 20px; 
+                padding-bottom: 10px; 
+                border-bottom: 2px solid #eee; 
+            }
+            .print-header img { height: 50px; margin-bottom: 10px; }
+            .no-print { display: none !important; }
+            .table { width: 100% !important; }
+            .table th, .table td { padding: 6px !important; font-size: 11px !important; }
+        }
+        
+        @media (max-width: 768px) {
+            .table-responsive { border: none; }
+            .table thead { display: none; }
+            .table tr {
+                display: block;
+                margin-bottom: 1rem;
+                border: 1px solid var(--border);
+                border-radius: 6px;
+            }
+            .table td {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                border: none;
+                border-bottom: 1px solid var(--border);
+            }
+            .table td:before {
+                content: attr(data-label);
+                font-weight: 500;
+                color: var(--primary);
+                margin-right: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+
+    <nav class="navbar navbar-expand-lg navbar-medical sticky-top bg-white">
+  <div class="container-fluid px-4 px-xl-5">
+    <!-- Enhanced Brand Logo with Medical Ribbon -->
+    <a href="landing-page.html" class="navbar-brand d-flex align-items-center nav-brand-box">
+      <div class="position-relative me-3">
+        <img src="../../assets/img/lrhimage.png" alt="Hospital Logo" style="height: 50px; width: auto; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1))">
+      </div>
+      <div class="d-flex flex-column">
+        <span class="h6 mb-0" style="background: linear-gradient(135deg, #0077b6, #2249a4); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 700;">Department of Medical Education</span>
+        <span class="small" style="color: #4a5568;">Excellence in Medical Training</span>
+      </div>
+    </a>
+
+    <!-- Mobile Toggler with Animation -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-expanded="false">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Main Navigation -->
+    <div class="collapse navbar-collapse" id="mainNavbar">
+      <ul class="navbar-nav ms-auto align-items-center">
+      
+        
+        <!-- Resources Link -->
+       
+        <!-- User Dropdown with Avatar -->
+        <li class="nav-item dropdown ms-3">
+          <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="userDropdown" data-bs-toggle="dropdown">
+            <div class="position-relative">
+              <img src="../../assets/img/RAIAAA.png" alt="User" class="rounded-circle" width="36" height="36">
+              <span class="position-absolute bottom-0 end-0 p-1 bg-success border border-2 border-white rounded-circle"></span>
+            </div>
+            <span class="ms-2 d-none d-lg-inline">Account</span>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="./profile.html"><i class="ri-user-line me-2"></i> Profile</a></li>
+            <li><a class="dropdown-item" href="#"><i class="ri-settings-3-line me-2"></i> Settings</a></li>
+            <li><a class="dropdown-item" href="./register.html"><i class="ri-user-add-line me-2"></i> Register</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="#"><i class="ri-logout-box-line me-2"></i> Logout</a></li>
+          </ul>
+        </li>
+        
+        <!-- Apply Button with Animation -->
+        <li class="nav-item ms-3">
+          <a href="./register.html" class="btn btn-apply rounded-pill">
+            <i class="ri-user-line me-2"></i>Apply Now
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+    <div class="container py-4">
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <h3 class="fw-bold" style="color: var(--primary);">Department Academic Report</h3>
+                <p class="text-muted">Detailed report of academic activities by department</p>
+            </div>
+            <div class="col-md-6 d-flex align-items-center justify-content-end">
+                <div class="search-box w-50 me-3">
+                    <i class="fas fa-search"></i>
+                    <input type="text" class="form-control" placeholder="Search sessions...">
+                </div>
+                <button class="btn btn-primary no-print" data-bs-toggle="modal" data-bs-target="#newSessionModal">
+                    <i class="fas fa-plus me-2"></i> New Session
+                </button>
+            </div>
+        </div>
+
+        <!-- Filter Section -->
+        <div class="filter-section mb-4">
+            <h5 class="mb-3">Filter by Department</h5>
+            <div class="department-filter">
+                <input type="radio" class="btn-check" name="deptFilter" id="deptAll" autocomplete="off" checked>
+                <label class="btn btn-sm btn-outline-secondary" for="deptAll">All</label>
+                <input type="radio" class="btn-check" name="deptFilter" id="deptMedicine" autocomplete="off">
+                <label class="btn btn-sm btn-outline-success" for="deptMedicine">Medicine</label>
+                <input type="radio" class="btn-check" name="deptFilter" id="deptSurgical" autocomplete="off">
+                <label class="btn btn-sm btn-outline-primary" for="deptSurgical">Surgical</label>
+                <input type="radio" class="btn-check" name="deptFilter" id="deptGynecology" autocomplete="off">
+                <label class="btn btn-sm btn-outline-danger" for="deptGynecology">Gynecology</label>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-3">
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5 class="mb-0">Academic Categories</h5>
+                    </div>
+                    <div class="card-body p-0">
+                        <ul class="nav nav-pills flex-column">
+                            <li class="nav-item">
+                                <a class="nav-link active" href="#" data-category="all">All Categories</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#" data-category="presentation">
+                                    <i class="fas fa-chalkboard-teacher me-2"></i> Presentations
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#" data-category="longcase">
+                                    <i class="fas fa-file-medical me-2"></i> Long Case
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#" data-category="shortcase">
+                                    <i class="fas fa-file-alt me-2"></i> Short Case
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#" data-category="cpc">
+                                    <i class="fas fa-users me-2"></i> CPC
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#" data-category="journalclub">
+                                    <i class="fas fa-book-reader me-2"></i> Journal Club
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#" data-category="catam">
+                                    <i class="fas fa-stethoscope me-2"></i> CATAM
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">Department Reports</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="list-group">
+                            <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                                <span><i class="fas fa-heartbeat me-2 text-success"></i> Medicine</span>
+                                <span class="badge bg-primary rounded-pill">4</span>
+                            </a>
+                            <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                                <span><i class="fas fa-scalpel me-2 text-primary"></i> Surgical</span>
+                                <span class="badge bg-primary rounded-pill">2</span>
+                            </a>
+                            <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                                <span><i class="fas fa-baby me-2 text-danger"></i> Gynecology</span>
+                                <span class="badge bg-primary rounded-pill">2</span>
+                            </a>
+                        </div>
+                        <div class="mt-3 d-flex justify-content-between no-print">
+                            <button class="btn btn-sm btn-outline-primary" id="printAllBtn">
+                                <i class="fas fa-print me-1"></i> Print All
+                            </button>
+                            <button class="btn btn-sm btn-outline-success" id="exportBtn">
+                                <i class="fas fa-file-export me-1"></i> Export
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-9">
+                <div class="card main-content">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">Department Activities</h5>
+                        <div>
+                            <span class="badge bg-light text-dark"><i class="fas fa-calendar-alt me-1"></i> June 2025</span>
+                            <button class="btn btn-sm print-btn ms-2 no-print" id="printCurrentBtn">
+                                <i class="fas fa-print me-1"></i> Print
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="print-header no-print">
+                            <img src="https://via.placeholder.com/150x50?text=LRH+Logo" alt="Hospital Logo">
+                            <h4>Department Academic Sessions - June 2025</h4>
+                            <p>Department of Medical Education</p>
+                            <hr>
+                        </div>
+                        
+                        <div class="table-responsive print-section">
+                            <table class="table table-hover" id="academicTable">
+                                <thead>
+                                    <tr>
+                                        <th>HRID</th>
+                                        <th>Name</th>
+                                        <th>Department</th>
+                                        <th>Supervisor</th>
+                                        <th>Category</th>
+                                        <th>Topic</th>
+                                        <th>Date & Time</th>
+                                        <th>Status</th>
+                                        <!-- <th class="no-print">Actions</th> -->
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="department-medicine" data-category="presentation">
+                                        <td>HR2025001</td>
+                                        <td>Dr. Kamran Ahmad</td>
+                                        <td>Medicine</td>
+                                        <td>Dr. Riaz Ahmed</td>
+                                        <td>Presentation</td>
+                                        <td>Hypertension Management</td>
+                                        <td>15 Jun 2025, 10:00 AM</td>
+                                        <td><span class="status-badge status-completed">Completed</span></td>
+                                       
+                                    </tr>
+                                    <tr class="department-medicine" data-category="longcase">
+                                        <td>HR2025002</td>
+                                        <td>Dr. Bilal Khan</td>
+                                        <td>Medicine</td>
+                                        <td>Dr. Sarah Khan</td>
+                                        <td>Long Case</td>
+                                        <td>Diabetes Complications</td>
+                                        <td>18 Jun 2025, 11:00 AM</td>
+                                        <td><span class="status-badge status-scheduled">Scheduled</span></td>
+                                        
+                                    </tr>
+                                    <tr class="department-surgical" data-category="shortcase">
+                                        <td>HR2025003</td>
+                                        <td>Dr. Ali Raza</td>
+                                        <td>Surgical</td>
+                                        <td>Dr. Williams</td>
+                                        <td>Short Case</td>
+                                        <td>Appendectomy Techniques</td>
+                                        <td>20 Jun 2025, 09:00 AM</td>
+                                        <td><span class="status-badge status-pending">Pending</span></td>
+                                       
+                                    </tr>
+                                    <tr class="department-gynecology" data-category="cpc">
+                                        <td>HR2025004</td>
+                                        <td>Dr. Ayesha Khan</td>
+                                        <td>Gynecology</td>
+                                        <td>Dr. Fatima Ahmed</td>
+                                        <td>CPC</td>
+                                        <td>Pregnancy Complications</td>
+                                        <td>22 Jun 2025, 02:00 PM</td>
+                                        <td><span class="status-badge status-scheduled">Scheduled</span></td>
+                                      
+                                    </tr>
+                                    <tr class="department-medicine" data-category="journalclub">
+                                        <td>HR2025005</td>
+                                        <td>Dr. Usman Ali</td>
+                                        
+                                        <td>Medicine</td>
+                                        <td>Dr. Riaz Ahmed</td>
+                                        <td>Journal Club</td>
+                                        <td>Asthma Management</td>
+                                        <td>25 Jun 2025, 10:30 AM</td>
+                                        <td><span class="status-badge status-scheduled">Scheduled</span></td>
+                                       
+                                    </tr>
+                                    <tr class="department-gynecology" data-category="catam">
+                                        <td>HR2025006</td>
+                                        <td>Dr. Sana Malik</td>
+                                        <td>Gynecology</td>
+                                        <td>Dr. Fatima Ahmed</td>
+                                        <td>CATAM</td>
+                                        <td>Maternal Health Studies</td>
+                                        <td>26 Jun 2025, 03:00 PM</td>
+                                        <td><span class="status-badge status-scheduled">Scheduled</span></td>
+                                      
+                                    </tr>
+                                    <tr class="department-surgical" data-category="longcase">
+                                        <td>HR2025007</td>
+                                        <td>Dr. Omar Farooq</td>
+                                        <td>Surgical</td>
+                                        <td>Dr. Williams</td>
+                                        <td>Long Case</td>
+                                        <td>Gallbladder Surgery</td>
+                                        <td>27 Jun 2025, 08:30 AM</td>
+                                        <td><span class="status-badge status-pending">Pending</span></td>
+                                      
+                                    </tr>
+                                    <tr class="department-medicine" data-category="catam">
+                                        <td>HR2025008</td>
+                                        <td>Dr. Zainab Akhtar</td>
+                                        <td>Medicine</td>
+                                        <td>Dr. Sarah Khan</td>
+                                        <td>CATAM</td>
+                                        <td>Cardiac Risk Assessment</td>
+                                        <td>28 Jun 2025, 09:30 AM</td>
+                                        <td><span class="status-badge status-scheduled">Scheduled</span></td>
+                                      
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <nav aria-label="Page navigation" class="mt-4 no-print">
+                            <ul class="pagination justify-content-center">
+                                <li class="page-item disabled">
+                                    <a class="page-link" href="#" tabindex="-1">Previous</a>
+                                </li>
+                                <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                                <li class="page-item"><a class="page-link" href="#">2</a></li>
+                                <li class="page-item">
+                                    <a class="page-link" href="#">Next</a>
+                                </li>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add New Session Modal -->
+    <div class="modal fade" id="newSessionModal" tabindex="-1" aria-labelledby="newSessionModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title" id="newSessionModalLabel">Add New Academic Session</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Session Type</label>
+                                <select class="form-select">
+                                    <option selected>Select Type</option>
+                                    <option>Presentation</option>
+                                    <option>Long Case</option>
+                                    <option>Short Case</option>
+                                    <option>CPC</option>
+                                    <option>Journal Club</option>
+                                    <option>CATAM</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">HRID</label>
+                                <input type="text" class="form-control" placeholder="Enter HRID">
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Name</label>
+                                <input type="text" class="form-control" placeholder="Enter Name">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Department</label>
+                                <select class="form-select">
+                                    <option selected>Select Department</option>
+                                    <option>Medicine</option>
+                                    <option>Surgical</option>
+                                    <option>Gynecology</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Supervisor</label>
+                                <select class="form-select">
+                                    <option selected>Select Supervisor</option>
+                                    <option>Dr. Riaz Ahmed</option>
+                                    <option>Dr. Sarah Khan</option>
+                                    <option>Dr. Williams</option>
+                                    <option>Dr. Fatima Ahmed</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Topic</label>
+                                <input type="text" class="form-control" placeholder="Enter Topic">
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Date</label>
+                                <input type="date" class="form-control">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Time</label>
+                                <input type="time" class="form-control">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Status</label>
+                            <select class="form-select">
+                                <option selected>Scheduled</option>
+                                <option>Completed</option>
+                                <option>Pending</option>
+                                <option>Cancelled</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary">Save Session</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Department Print Modals -->
+    <div class="modal fade" id="printDepartmentModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title">Print Department Report</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Select department to print:</p>
+                    <div class="list-group">
+                        <button class="list-group-item list-group-item-action print-dept-btn" data-dept="medicine">
+                            <i class="fas fa-heartbeat me-2 text-success"></i> Medicine Department
+                        </button>
+                        <button class="list-group-item list-group-item-action print-dept-btn" data-dept="surgical">
+                            <i class="fas fa-scalpel me-2 text-primary"></i> Surgical Department
+                        </button>
+                        <button class="list-group-item list-group-item-action print-dept-btn" data-dept="gynecology">
+                            <i class="fas fa-baby me-2 text-danger"></i> Gynecology Department
+                        </button>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Initialize tooltips
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[title]'))
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl)
+        });
+
+        // Print functionality
+        document.getElementById('printCurrentBtn').addEventListener('click', function() {
+            window.print();
+        });
+        
+        document.getElementById('printAllBtn').addEventListener('click', function() {
+            var printModal = new bootstrap.Modal(document.getElementById('printDepartmentModal'));
+            printModal.show();
+        });
+        
+        // Department print buttons
+        document.querySelectorAll('.print-dept-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const dept = this.getAttribute('data-dept');
+                printDepartment(dept);
+                var printModal = bootstrap.Modal.getInstance(document.getElementById('printDepartmentModal'));
+                printModal.hide();
+            });
+        });
+        
+        function printDepartment(department) {
+            const table = document.getElementById('academicTable');
+            const clone = table.cloneNode(true);
+            
+            const rows = clone.querySelectorAll('tbody tr');
+            rows.forEach(row => {
+                if (!row.classList.contains('department-' + department)) {
+                    row.remove();
+                }
+            });
+            
+            const printWindow = window.open('', '', 'width=800,height=600');
+            printWindow.document.write(`
+                <html>
+                    <head>
+                        <title>${department.charAt(0).toUpperCase() + department.slice(1)} Department Report</title>
+                        <style>
+                            body { font-family: Arial, sans-serif; margin: 20px; }
+                            .print-header { text-align: center; margin-bottom: 20px; }
+                            .print-header img { height: 50px; margin-bottom: 10px; }
+                            table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+                            th, td { padding: 8px; text-align: left; border: 1px solid #ddd; }
+                            th { background-color: #407fb9; color: white; }
+                            .status-badge { padding: 3px 8px; border-radius: 50px; font-size: 12px; font-weight: 500; }
+                            .status-scheduled { background-color: rgba(13, 110, 253, 0.1); color: #0d6efd; }
+                            .status-completed { background-color: rgba(25, 135, 84, 0.1); color: #28a745; }
+                            .status-pending { background-color: rgba(255, 193, 7, 0.2); color: #b38a00; }
+                            h3 { color: #407fb9; }
+                        </style>
+                    </head>
+                    <body>
+                        <div class="print-header">
+                            <img src="https://via.placeholder.com/150x50?text=LRH+Logo" alt="Hospital Logo">
+                            <h3>${department.charAt(0).toUpperCase() + department.slice(1)} Department Academic Sessions</h3>
+                            <p>Report generated on ${new Date().toLocaleDateString()}</p>
+                            <hr>
+                        </div>
+                    </body>
+                </html>
+            `);
+            
+            printWindow.document.body.appendChild(clone);
+            printWindow.document.close();
+            printWindow.focus();
+            
+            setTimeout(() => {
+                printWindow.print();
+                printWindow.close();
+            }, 500);
+        }
+        
+        // Filter functionality
+        document.querySelectorAll('input[name="deptFilter"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                filterTable();
+            });
+        });
+
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+                filterTable();
+            });
+        });
+        
+        function filterTable() {
+            const deptFilter = document.querySelector('input[name="deptFilter"]:checked').id.replace('dept', '').toLowerCase();
+            const categoryFilter = document.querySelector('.nav-link.active').getAttribute('data-category');
+            
+            document.querySelectorAll('#academicTable tbody tr').forEach(row => {
+                const rowDept = row.classList.contains('department-' + deptFilter) || deptFilter === 'all';
+                const rowCategory = row.getAttribute('data-category') === categoryFilter || categoryFilter === 'all';
+                
+                if (rowDept && rowCategory) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>

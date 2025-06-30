@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rotation Plan Management | Medical Education</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+      <link rel="stylesheet" href="../../assets/vendor/css/pages/front-page-landing.css" />
+    <!-- jsPDF for PDF generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+    <style>
+        :root {
+            --primary: dodgerblue;
+            --primary-light: #3a7d6e;
+            --secondary: #f8f9fa;
+            --accent: #4ba386;
+            --text-dark: #212529;
+            --text-light: #6c757d;
+            --border: #e9ecef;
+            --success: #28a745;
+            --danger: #dc3545;
+            --warning: #ffc107;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f5f7fa;
+            color: var(--text-dark);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+        }
+        
+        .card-header {
+            background-color: white;
+            border-bottom: 1px solid var(--border);
+            padding: 1.25rem 1.5rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .section-title {
+            position: relative;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--accent);
+            border-radius: 3px;
+        }
+        
+        .form-control, .form-select {
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 0.25rem rgba(58, 125, 110, 0.15);
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            border-radius: 8px;
+            padding: 0.75rem 1.75rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-light);
+            border-color: var(--primary-light);
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline-secondary {
+            border-radius: 8px;
+            padding: 0.75rem 1.75rem;
+            font-weight: 500;
+        }
+        
+        .table {
+            --bs-table-bg: transparent;
+            --bs-table-striped-bg: rgba(58, 125, 110, 0.05);
+        }
+        
+        .table th {
+            background-color: var(--primary);
+            color: white;
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+            padding: 1rem;
+        }
+        
+        .table td {
+            vertical-align: middle;
+            padding: 1rem;
+            border-color: var(--border);
+        }
+        
+        .action-btn {
+            width: 36px;
+            height: 36px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .action-btn.edit {
+            color: var(--warning);
+            background-color: rgba(255, 193, 7, 0.1);
+            border: 1px solid rgba(255, 193, 7, 0.3);
+        }
+        
+        .action-btn.edit:hover {
+            background-color: rgba(255, 193, 7, 0.2);
+        }
+        
+        .action-btn.delete {
+            color: var(--danger);
+            background-color: rgba(220, 53, 69, 0.1);
+            border: 1px solid rgba(220, 53, 69, 0.3);
+        }
+        
+        .action-btn.delete:hover {
+            background-color: rgba(220, 53, 69, 0.2);
+        }
+        
+        .badge-department {
+            background-color: rgba(58, 125, 110, 0.1);
+            color: var(--primary);
+            font-weight: 500;
+            padding: 0.35rem 0.75rem;
+            border-radius: 50px;
+        }
+        
+        .status-badge {
+            font-size: 0.75rem;
+            font-weight: 500;
+            padding: 0.35rem 0.75rem;
+            border-radius: 50px;
+        }
+        
+        .status-active {
+            background-color: rgba(40, 167, 69, 0.1);
+            color: var(--success);
+        }
+        
+        .status-pending {
+            background-color: rgba(255, 193, 7, 0.1);
+            color: var(--warning);
+        }
+        
+        .search-box {
+            position: relative;
+        }
+        
+        .search-box .form-control {
+            padding-left: 2.5rem;
+            border-radius: 50px;
+        }
+        
+        .search-box i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+        }
+        
+        .floating-label {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+        
+        .floating-label label {
+            position: absolute;
+            top: -10px;
+            left: 12px;
+            padding: 0 5px;
+            background-color: white;
+            font-size: 0.8rem;
+            color: var(--primary);
+            font-weight: 500;
+            z-index: 1;
+        }
+        
+        .floating-label .form-control {
+            position: relative;
+            z-index: 0;
+        }
+        
+        .required-field:after {
+            content: '*';
+            color: var(--danger);
+            margin-left: 4px;
+        }
+        
+        .pagination .page-item.active .page-link {
+            background-color: var(--primary);
+            border-color: var(--primary);
+        }
+        
+        .pagination .page-link {
+            color: var(--primary);
+        }
+        
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.4s ease forwards;
+        }
+        
+        /* Department specific colors */
+        .department-medicine {
+            border-left: 4px solid #4ba386;
+        }
+        
+        .department-surgical {
+            border-left: 4px solid #5e72e4;
+        }
+        
+        .department-gynecology {
+            border-left: 4px solid #f5365c;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .table-responsive {
+                border: none;
+            }
+            
+            .table thead {
+                display: none;
+            }
+            
+            .table tr {
+                display: block;
+                margin-bottom: 1rem;
+                border: 1px solid var(--border);
+                border-radius: 8px;
+            }
+            
+            .table td {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                border: none;
+                border-bottom: 1px solid var(--border);
+            }
+            
+            .table td:before {
+                content: attr(data-label);
+                font-weight: 600;
+                color: var(--primary);
+                margin-right: 1rem;
+            }
+            
+            .action-btns {
+                justify-content: center !important;
+                margin-top: 1rem;
+            }
+        }
+       /* Status dropdown styling */
+/* Enhanced Status Dropdown Styling */
+.status-select {
+    border-radius: 50px;
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+    font-weight: 500;
+    text-align: center;
+    appearance: none;
+    -webkit-appearance: none;
+    background-position: right 0.35rem center;
+    background-size: 0.65rem auto;
+    width: 100px;
+    border: 1px solid transparent !important;
+}
+
+.status-select.pending {
+    background-color: rgba(255, 193, 7, 0.2);
+    color: #ffc107;
+    border-color: rgba(255, 193, 7, 0.5) !important;
+}
+
+.status-select.approved {
+    background-color: rgba(40, 167, 69, 0.2);
+    color: #28a745;
+    border-color: rgba(40, 167, 69, 0.5) !important;
+}
+/* Toast Notifications */
+.toast {
+    transition: all 0.3s ease;
+}
+
+.toast.show {
+    opacity: 1;
+}
+
+.toast:not(.show) {
+    opacity: 0;
+}
+
+.status-select.rejected {
+    background-color: rgba(220, 53, 69, 0.2);
+    color: #dc3545;
+    border-color: rgba(220, 53, 69, 0.5) !important;
+}
+
+/* Status indicator dot */
+.status-indicator {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 6px;
+}
+
+.status-indicator.pending {
+    background-color: #ffc107;
+}
+
+.status-indicator.approved {
+    background-color: #28a745;
+}
+
+.status-indicator.rejected {
+    background-color: #dc3545;
+}
+
+/* Make action buttons more compact */
+.action-btn {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .status-select {
+        width: 80px !important;
+    }
+    
+    td[data-label="Status & Actions"]:before {
+        content: "Status/Actions";
+    }
+}
+        /* Modal Styles */
+.modal-content {
+    border-radius: 12px;
+    border: none;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+
+.modal-header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.modal-footer {
+    border-top: 1px solid var(--border);
+}
+
+.modal-body .form-control, 
+.modal-body .form-select {
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border);
+}
+
+.modal-body .form-control:focus, 
+.modal-body .form-select:focus {
+    border-color: var(--primary-light);
+    box-shadow: 0 0 0 0.25rem rgba(58, 125, 110, 0.15);
+}
+
+.is-invalid {
+    border-color: var(--danger) !important;
+}
+
+.is-invalid:focus {
+    box-shadow: 0 0 0 0.25rem rgba(220, 53, 69, 0.25) !important;
+}
+    </style>
+</head>
+<body>
+        <!-- Navbar: Start -->
+     <nav class="navbar navbar-expand-lg navbar-medical sticky-top">
+  <div class="container-fluid px-4 px-xl-5">
+    <!-- Enhanced Brand Logo with Medical Ribbon -->
+    <a href="landing-page.html" class="navbar-brand d-flex align-items-center nav-brand-box">
+      <div class="position-relative me-3">
+        <img src="../../assets/img/lrhimage.png" alt="Hospital Logo" style="height: 50px; width: auto; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1))">
+      </div>
+      <div class="d-flex flex-column">
+        <span class="h6 mb-0" style="background: linear-gradient(135deg, #0077b6, #2249a4); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 700;">Department of Medical Education</span>
+        <span class="small" style="color: #4a5568;">Excellence in Medical Training</span>
+      </div>
+    </a>
+
+    <!-- Mobile Toggler with Animation -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-expanded="false">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Main Navigation -->
+    <div class="collapse navbar-collapse" id="mainNavbar">
+      <ul class="navbar-nav ms-auto align-items-center">
+      
+        
+        <!-- Resources Link -->
+       
+        <!-- User Dropdown with Avatar -->
+        <li class="nav-item dropdown ms-3">
+          <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="userDropdown" data-bs-toggle="dropdown">
+            <div class="position-relative">
+              <img src="../../assets/img/RAIAAA.png" alt="User" class="rounded-circle" width="36" height="36">
+              <span class="position-absolute bottom-0 end-0 p-1 bg-success border border-2 border-white rounded-circle"></span>
+            </div>
+            <span class="ms-2 d-none d-lg-inline">Account</span>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="./profile.html"><i class="ri-user-line me-2"></i> Profile</a></li>
+            <li><a class="dropdown-item" href="#"><i class="ri-settings-3-line me-2"></i> Settings</a></li>
+            <li><a class="dropdown-item" href="./register.html"><i class="ri-user-add-line me-2"></i> Register</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="#"><i class="ri-logout-box-line me-2"></i> Logout</a></li>
+          </ul>
+        </li>
+        
+        <!-- Apply Button with Animation -->
+        <li class="nav-item ms-3">
+          <a href="./register.html" class="btn btn-apply rounded-pill">
+            <i class="ri-user-line me-2"></i>Apply Now
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+    <!-- Main Content -->
+    <div class="container py-5">
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <h2 class="section-title">Rotation Plan Management</h2>
+                <p class="text-muted">Create and manage resident rotation schedules</p>
+            </div>
+            <div class="col-md-6 d-flex align-items-center justify-content-end">
+                <div class="search-box w-100 me-3">
+                    <i class="fas fa-search"></i>
+                    <input type="text" class="form-control" placeholder="Search rotations..." id="searchInput">
+                </div>
+                <button class="btn btn-primary" id="generatePdfBtn">
+                    <i class="fas fa-file-pdf me-2"></i> Generate PDF
+                </button>
+            </div>
+        </div>
+            <div class="card mt-4 fade-in">
+            <div class="card-header">
+                <h5 class="mb-0">Department Reports</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <div class="card h-100 department-medicine">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">Medicine Department</h5>
+                                <p class="card-text text-muted">Generate rotation reports for Medicine department</p>
+                                <button class="btn btn-outline-primary btn-sm" onclick="generateDepartmentReport('medicine')">
+                                    <i class="fas fa-file-pdf me-2"></i> Generate Report
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="card h-100 department-surgical">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">Surgical Department</h5>
+                                <p class="card-text text-muted">Generate rotation reports for Surgical department</p>
+                                <button class="btn btn-outline-primary btn-sm" onclick="generateDepartmentReport('surgical')">
+                                    <i class="fas fa-file-pdf me-2"></i> Generate Report
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="card h-100 department-gynecology">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">Gynecology Department</h5>
+                                <p class="card-text text-muted">Generate rotation reports for Gynecology department</p>
+                                <button class="btn btn-outline-primary btn-sm" onclick="generateDepartmentReport('gynecology')">
+                                    <i class="fas fa-file-pdf me-2"></i> Generate Report
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card fade-in department-medicine">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Medicine Department Rotation Plan</h5>
+                <span class="badge-department"><i class="fas fa-calendar-check me-1"></i> Q1 (Jan-Mar) 2024</span>
+            </div>
+            <div class="card-body">
+                <form id="rotationPlanForm">
+                    <div class="row mb-4">
+                        <div class="col-md-4">
+                            <div class="floating-label">
+                                <label for="department">Department <span class="required-field"></span></label>
+                                <select class="form-select" id="department" required>
+                                    <option value="medicine" selected>Medicine</option>
+                                    <option value="surgical">Surgical</option>
+                                    <option value="gynecology">Gynecology</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="floating-label">
+                                <label for="academicYear">Academic Year <span class="required-field"></span></label>
+                                <select class="form-select" id="academicYear" required>
+                                    <option value="2023-2024" selected>2023-2024</option>
+                                    <option value="2024-2025">2024-2025</option>
+                                    <option value="2025-2026">2025-2026</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="floating-label">
+                                <label for="rotationPeriod">Rotation Period <span class="required-field"></span></label>
+                                <select class="form-select" id="rotationPeriod" required>
+                                    <option value="q1" selected>Q1 (Jan-Mar)</option>
+                                    <option value="q2">Q2 (Apr-Jun)</option>
+                                    <option value="q3">Q3 (Jul-Sep)</option>
+                                    <option value="q4">Q4 (Oct-Dec)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table" id="rotationTable">
+                            <thead>
+                                <tr>
+                                    <th style="width: 20%">Name</th>
+                                    <th style="width: 15%">Supervisor Name</th>
+                                    <th style="width: 15%">Rotation 1</th>
+                                    <th style="width: 15%">Rotation 2</th>
+                                    <th style="width: 15%">Rotation 3</th>
+                                    <th style="width: 20%">Actions And  Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="fade-in" data-id="1">
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="avatar me-3">
+                                                <!-- <span class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 36px; height: 36px;">JD</span> -->
+                                            </div>
+                                            <div>
+                                                <div class="fw-bold">Kamran Ahmad</div>
+                                                <small class="text-muted">R-2023-001</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <select class="form-select form-select-sm" disabled>
+                                            <option selected>Dr. Riaz Ahmed </option>
+                                            <option>Dr. Riaz Ahmed </option>
+                                            <!-- <option>Dr. Williams</option> -->
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <select class="form-select form-select-sm mb-1" disabled>
+                                            <option selected>Cardiology</option>
+                                            <option>Neurology</option>
+                                            <option>Pediatrics</option>
+                                        </select>
+                                        <input type="text" class="form-control form-control-sm" placeholder="Weeks 1-4" value="Weeks 1-4" disabled>
+                                    </td>
+                                    <td>
+                                        <select class="form-select form-select-sm mb-1" disabled>
+                                            <option selected>Emergency</option>
+                                            <option>ICU</option>
+                                            <option>Oncology</option>
+                                        </select>
+                                        <input type="text" class="form-control form-control-sm" placeholder="Weeks 5-8" value="Weeks 5-8" disabled>
+                                    </td>
+                                    <td>
+                                        <select class="form-select form-select-sm mb-1" disabled>
+                                            <option selected>Surgery</option>
+                                            <option>Radiology</option>
+                                            <option>Pathology</option>
+                                        </select>
+                                        <input type="text" class="form-control form-control-sm" placeholder="Weeks 9-12" value="Weeks 9-12" disabled>
+                                    </td>
+
+<td>
+    <div class="d-flex align-items-center justify-content-between">
+        <select class="form-select form-select-sm status-select me-2 pending" onchange="updateStatus(this)">
+            <option value="pending" selected class="text-warning">
+                <span class="status-indicator pending"></span> Pending
+            </option>
+            <option value="approved" class="text-success">
+                <span class="status-indicator approved"></span> Approved
+            </option>
+            <option value="rejected" class="text-danger">
+                <span class="status-indicator rejected"></span> Rejected
+            </option>
+        </select>
+        <div class="d-flex">
+            <button type="button" class="btn btn-sm action-btn edit me-2" onclick="toggleEditMode(this)">
+                <i class="fas fa-edit"></i>
+            </button>
+            <button type="button" class="btn btn-sm action-btn delete" onclick="deleteRow(this)">
+                <i class="fas fa-trash"></i>
+            </button>
+        </div>
+    </div>
+</td>
+                                </tr>
+                                <tr class="fade-in" data-id="2">
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="avatar me-3">
+                                                <!-- <span class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 36px; height: 36px;">AS</span> -->
+                                            </div>
+                                            <div>
+                                                <div class="fw-bold">Bilal khan</div>
+                                                <small class="text-muted">R-2023-002</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <select class="form-select form-select-sm" disabled>
+                                            <option selected>Dr. Riaz Ahmed</option>
+                                            <option>Dr. Riaz Ahmed</option>
+                                            <!-- <option>Dr. Williams</option> -->
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <select class="form-select form-select-sm mb-1" disabled>
+                                            <option selected>Neurology</option>
+                                            <option>Cardiology</option>
+                                            <option>Pediatrics</option>
+                                        </select>
+                                        <input type="text" class="form-control form-control-sm" placeholder="Weeks 1-4" value="Weeks 1-4" disabled>
+                                    </td>
+                                    <td>
+                                        <select class="form-select form-select-sm mb-1" disabled>
+                                            <option selected>ICU</option>
+                                            <option>Emergency</option>
+                                            <option>Oncology</option>
+                                        </select>
+                                        <input type="text" class="form-control form-control-sm" placeholder="Weeks 5-8" value="Weeks 5-8" disabled>
+                                    </td>
+                                    <td>
+                                        <select class="form-select form-select-sm mb-1" disabled>
+                                            <option selected>Radiology</option>
+                                            <option>Surgery</option>
+                                            <option>Pathology</option>
+                                        </select>
+                                        <input type="text" class="form-control form-control-sm" placeholder="Weeks 9-12" value="Weeks 9-12" disabled>
+                                    </td>
+
+<td>
+    <div class="d-flex align-items-center justify-content-between">
+        <select class="form-select form-select-sm status-select me-2 pending" onchange="updateStatus(this)">
+            <option value="pending" selected class="text-warning">
+                <span class="status-indicator pending"></span> Pending
+            </option>
+            <option value="approved" class="text-success">
+                <span class="status-indicator approved"></span> Approved
+            </option>
+            <option value="rejected" class="text-danger">
+                <span class="status-indicator rejected"></span> Rejected
+            </option>
+        </select>
+        <div class="d-flex">
+            <button type="button" class="btn btn-sm action-btn edit me-2" onclick="toggleEditMode(this)">
+                <i class="fas fa-edit"></i>
+            </button>
+            <button type="button" class="btn btn-sm action-btn delete" onclick="deleteRow(this)">
+                <i class="fas fa-trash"></i>
+            </button>
+        </div>
+    </div>
+</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="d-flex justify-content-between mt-4">
+                        <button type="button" class="btn btn-outline-primary" id="addResidentBtn">
+                            <i class="fas fa-user-plus me-2"></i> Add Resident
+                        </button>
+                        <div>
+                            <button type="button" class="btn btn-outline-secondary me-2" id="cancelChangesBtn">
+                                <i class="fas fa-times me-2"></i> Cancel
+                            </button>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save me-2"></i> Save Rotation Plan
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Add Resident Modal -->
+<div class="modal fade" id="addResidentModal" tabindex="-1" aria-labelledby="addResidentModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header bg-primary text-white mb-7">
+        <br><br>
+        <h5 class="modal-title" id="addResidentModalLabel">Add New Resident</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form id="addResidentForm">
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <div class="floating-label">
+                <label for="residentName">Resident Name <span class="required-field"></span></label>
+                <input type="text" class="form-control" id="residentName" required>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="floating-label">
+                <label for="residentId">Resident ID</label>
+                <input type="text" class="form-control" id="residentId" value="" >
+              </div>
+            </div>
+          </div>
+          
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <div class="floating-label">
+                <label for="supervisor">Supervisor <span class="required-field"></span></label>
+                <select class="form-select" id="supervisor" required>
+                  <option value="" selected disabled>Select Supervisor</option>
+                  <option>Dr. Riaz Ahmad</option>
+                  <option>Dr. Sarah Khan</option>
+                  <option>Dr. Ali Ahmed</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          
+          <h6 class="section-title mt-4">Rotation Details</h6>
+          
+          <div class="row mb-3">
+            <div class="col-md-5">
+              <div class="floating-label">
+                <label for="rotation1">Rotation 1 <span class="required-field"></span></label>
+                <select class="form-select" id="rotation1" required>
+                  <option value="" selected disabled>Select Rotation</option>
+                  <option>Cardiology</option>
+                  <option>Neurology</option>
+                  <option>Pediatrics</option>
+                </select>
+              </div>
+            </div>
+            <div class="col-md-5">
+              <div class="floating-label">
+                <label for="period1">Time Period <span class="required-field"></span></label>
+                <input type="text" class="form-control" id="period1" placeholder="e.g. Weeks 1-4" required>
+              </div>
+            </div>
+          </div>
+          
+          <div class="row mb-3">
+            <div class="col-md-5">
+              <div class="floating-label">
+                <label for="rotation2">Rotation 2 <span class="required-field"></span></label>
+                <select class="form-select" id="rotation2" required>
+                  <option value="" selected disabled>Select Rotation</option>
+                  <option>Emergency</option>
+                  <option>ICU</option>
+                  <option>Oncology</option>
+                </select>
+              </div>
+            </div>
+            <div class="col-md-5">
+              <div class="floating-label">
+                <label for="period2">Time Period <span class="required-field"></span></label>
+                <input type="text" class="form-control" id="period2" placeholder="e.g. Weeks 5-8" required>
+              </div>
+            </div>
+          </div>
+          
+          <div class="row mb-3">
+            <div class="col-md-5">
+              <div class="floating-label">
+                <label for="rotation3">Rotation 3 <span class="required-field"></span></label>
+                <select class="form-select" id="rotation3" required>
+                  <option value="" selected disabled>Select Rotation</option>
+                  <option>Surgery</option>
+                  <option>Radiology</option>
+                  <option>Pathology</option>
+                </select>
+              </div>
+            </div>
+            <div class="col-md-5">
+              <div class="floating-label">
+                <label for="period3">Time Period <span class="required-field"></span></label>
+                <input type="text" class="form-control" id="period3" placeholder="e.g. Weeks 9-12" required>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-primary" id="saveResidentBtn">Save Resident</button>
+      </div>
+    </div>
+  </div>
+</div>
+        
+        <!-- Department Reports Section -->
+    
+    </div>
+ 
+
+  <!-- Bottom Footer -->
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Initialize jsPDF
+        const { jsPDF } = window.jspdf;
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add new resident row
+           // Add new resident row with proper input handling
+// Add Resident Button - Show Modal
+document.getElementById('addResidentBtn').addEventListener('click', function() {
+    // Generate new ID
+    const residentId = "R-" + new Date().getFullYear() + "-" + Math.floor(1000 + Math.random() * 9000);
+    document.getElementById('residentId').value = residentId;
+    
+    // Reset form and show modal
+    document.getElementById('addResidentForm')?.reset();
+    const modal = new bootstrap.Modal(document.getElementById('addResidentModal'));
+    modal.show();
+});
+
+// Save Resident Button - Add to Table
+document.getElementById('saveResidentBtn').addEventListener('click', function() {
+    const form = document.getElementById('addResidentForm');
+    
+    // Validate form
+    let isValid = true;
+    const requiredFields = form.querySelectorAll('[required]');
+    
+    requiredFields.forEach(field => {
+        if (!field.value) {
+            field.classList.add('is-invalid');
+            isValid = false;
+        } else {
+            field.classList.remove('is-invalid');
+        }
+    });
+    
+    if (!isValid) {
+        alert('Please fill all required fields');
+        return;
+    }
+    
+    // Get form values
+    const residentName = document.getElementById('residentName').value;
+    const residentId = document.getElementById('residentId').value;
+    const supervisor = document.getElementById('supervisor').value;
+    const rotation1 = document.getElementById('rotation1').value;
+    const period1 = document.getElementById('period1').value;
+    const rotation2 = document.getElementById('rotation2').value;
+    const period2 = document.getElementById('period2').value;
+    const rotation3 = document.getElementById('rotation3').value;
+    const period3 = document.getElementById('period3').value;
+    
+    // Add new row to table
+    const tbody = document.querySelector('tbody');
+    const newRow = document.createElement('tr');
+    newRow.className = 'fade-in';
+    newRow.setAttribute('data-id', Date.now());
+    newRow.innerHTML = `
+        <td>
+            <div class="d-flex align-items-center">
+                <div class="avatar me-3">
+                </div>
+                <div>
+                    <div class="fw-bold">${residentName}</div>
+                    <small class="text-muted">${residentId}</small>
+                </div>
+            </div>
+        </td>
+        <td>
+            <select class="form-select form-select-sm" disabled>
+                <option selected>${supervisor}</option>
+                <option>Dr. Riaz Ahmad</option>
+                <option>Dr. Sarah Khan</option>
+            </select>
+        </td>
+        <td>
+            <select class="form-select form-select-sm mb-1" disabled>
+                <option selected>${rotation1}</option>
+                <option>Cardiology</option>
+                <option>Neurology</option>
+            </select>
+            <input type="text" class="form-control form-control-sm" value="${period1}" disabled>
+        </td>
+        <td>
+            <select class="form-select form-select-sm mb-1" disabled>
+                <option selected>${rotation2}</option>
+                <option>Emergency</option>
+                <option>ICU</option>
+            </select>
+            <input type="text" class="form-control form-control-sm" value="${period2}" disabled>
+        </td>
+        <td>
+            <select class="form-select form-select-sm mb-1" disabled>
+                <option selected>${rotation3}</option>
+                <option>Surgery</option>
+                <option>Radiology</option>
+            </select>
+            <input type="text" class="form-control form-control-sm" value="${period3}" disabled>
+        </td>
+ 
+<td>
+    <div class="d-flex align-items-center justify-content-between">
+        <select class="form-select form-select-sm status-select me-2 pending" onchange="updateStatus(this)">
+            <option value="pending" selected class="text-warning">
+                <span class="status-indicator pending"></span> Pending
+            </option>
+            <option value="approved" class="text-success">
+                <span class="status-indicator approved"></span> Approved
+            </option>
+            <option value="rejected" class="text-danger">
+                <span class="status-indicator rejected"></span> Rejected
+            </option>
+        </select>
+        <div class="d-flex">
+            <button type="button" class="btn btn-sm action-btn edit me-2" onclick="toggleEditMode(this)">
+                <i class="fas fa-edit"></i>
+            </button>
+            <button type="button" class="btn btn-sm action-btn delete" onclick="deleteRow(this)">
+                <i class="fas fa-trash"></i>
+            </button>
+        </div>
+    </div>
+</td>
+    `;
+    tbody.appendChild(newRow);
+    
+    // Close modal and reset form
+    const modal = bootstrap.Modal.getInstance(document.getElementById('addResidentModal'));
+    modal.hide();
+    form.reset();
+    
+    // Scroll to new row
+    newRow.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+});           // Cancel changes button
+            document.getElementById('cancelChangesBtn').addEventListener('click', function() {
+                if (confirm('Are you sure you want to cancel all changes?')) {
+                    // Reload the page to reset changes
+                    location.reload();
+                }
+            });
+            
+            // Search functionality
+            document.getElementById('searchInput').addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                const rows = document.querySelectorAll('#rotationTable tbody tr');
+                
+                rows.forEach(row => {
+                    const residentName = row.querySelector('td:first-child .fw-bold').textContent.toLowerCase();
+                    if (residentName.includes(searchTerm)) {
+                        row.style.display = '';
+                    } else {
+                        row.style.display = 'none';
+                    }
+                });
+            });
+            
+            // Update status and apply styling
+// Update status and apply styling with better notifications
+function updateStatus(select) {
+    const status = select.value;
+    const row = select.closest('tr');
+    const residentName = row.querySelector('.fw-bold').textContent;
+    
+    // Update the class to change color
+    select.className = `form-select form-select-sm status-select me-2 ${status}`;
+    
+    // Create a toast notification function
+    const showToast = (message, bgColor, textColor) => {
+        const toast = document.createElement('div');
+        toast.className = `toast show position-fixed top-0 end-0 m-3`;
+        toast.style.zIndex = '9999';
+        toast.innerHTML = `
+            <div class="d-flex">
+                <div class="toast-body" style="background-color: ${bgColor}; color: ${textColor}; border-radius: 8px;">
+                    ${message}
+                </div>
+                <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        `;
+        document.body.appendChild(toast);
+        
+        // Remove toast after 3 seconds
+        setTimeout(() => {
+            toast.classList.remove('show');
+            setTimeout(() => toast.remove(), 300);
+        }, 3000);
+    };
+    
+    if (status === 'rejected') {
+        const reason = prompt(`Please enter reason for rejecting ${residentName}'s rotation:`);
+        if (reason === null || reason.trim() === '') {
+            select.value = 'pending';
+            select.className = 'form-select form-select-sm status-select me-2 pending';
+            return;
+        }
+        // Show red notification for rejection
+        showToast(
+            `Rotation plan for ${residentName} rejected. Reason: ${reason}`,
+            'rgba(220, 53, 69, 0.9)',
+            'white'
+        );
+    } 
+    else if (status === 'approved') {
+        // Show green notification for approval
+        showToast(
+            `Rotation plan for ${residentName} approved successfully!`,
+            'rgba(40, 167, 69, 0.9)',
+            'white'
+        );
+    }
+    else {
+        // Show yellow notification for pending
+        showToast(
+            `Rotation plan for ${residentName} set to pending`,
+            'rgba(255, 193, 7, 0.9)',
+            '#212529'
+        );
+    }
+    
+    // In a real app, you would send this update to your backend
+    console.log(`Status updated to ${status} for resident: ${residentName}`);
+}         // Generate PDF button
+            document.getElementById('generatePdfBtn').addEventListener('click', generatePdfReport);
+            
+            // Form submission
+            document.getElementById('rotationPlanForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Validate form
+                let isValid = true;
+                const requiredFields = this.querySelectorAll('[required]');
+                
+                requiredFields.forEach(field => {
+                    if (!field.value) {
+                        field.classList.add('is-invalid');
+                        isValid = false;
+                    } else {
+                        field.classList.remove('is-invalid');
+                    }
+                });
+                
+                if (isValid) {
+                    // Show success message
+                    alert('Rotation plan saved successfully!');
+                    // Here you would typically submit the form data to your backend
+                } else {
+                    alert('Please fill all required fields');
+                }
+            });
+            
+            // Animation for form elements
+            const fadeElements = document.querySelectorAll('.fade-in');
+            fadeElements.forEach((el, index) => {
+                el.style.animationDelay = `${index * 0.1}s`;
+            });
+        });
+        
+        // Toggle edit mode for a row
+        function toggleEditMode(button) {
+            const row = button.closest('tr');
+            const inputs = row.querySelectorAll('select, input');
+            const isEditing = inputs[0].disabled;
+            
+            if (isEditing) {
+                // Enable editing
+                inputs.forEach(input => {
+                    input.disabled = false;
+                    input.classList.add('bg-white');
+                });
+                button.innerHTML = '<i class="fas fa-check"></i>';
+                button.classList.remove('edit');
+                button.classList.add('btn-success');
+            } else {
+                // Disable editing
+                inputs.forEach(input => {
+                    input.disabled = true;
+                    input.classList.remove('bg-white');
+                });
+                button.innerHTML = '<i class="fas fa-edit"></i>';
+                button.classList.remove('btn-success');
+                button.classList.add('edit');
+            }
+        }
+        
+        // Delete a row
+        function deleteRow(button) {
+            const row = button.closest('tr');
+            if (confirm('Are you sure you want to delete this rotation assignment?')) {
+                row.classList.add('animate__animated', 'animate__fadeOut');
+                setTimeout(() => {
+                    row.remove();
+                }, 300);
+            }
+        }
+        
+        // Generate PDF report for all rotations
+        function generatePdfReport() {
+            const doc = new jsPDF();
+            const department = document.getElementById('department').value;
+            const academicYear = document.getElementById('academicYear').value;
+            const rotationPeriod = document.getElementById('rotationPeriod').value;
+            
+            // Add title
+            doc.setFontSize(18);
+            doc.setTextColor(44, 94, 79); // Primary color
+            doc.text(`${department.charAt(0).toUpperCase() + department.slice(1)} Department Rotation Plan`, 105, 15, { align: 'center' });
+            
+            // Add subtitle
+            doc.setFontSize(12);
+            doc.setTextColor(108, 117, 125); // Text light color
+            doc.text(`Academic Year: ${academicYear} | Rotation Period: ${rotationPeriod}`, 105, 22, { align: 'center' });
+            
+            // Add current date
+            const today = new Date();
+            doc.text(`Generated on: ${today.toLocaleDateString()}`, 105, 29, { align: 'center' });
+            
+            // Prepare table data
+            const headers = [
+                "Resident", 
+                "Supervisor", 
+                "Rotation 1", 
+                "Period", 
+                "Rotation 2", 
+                "Period", 
+                "Rotation 3", 
+                "Period",
+                "Status"
+            ];
+            
+            const rows = [];
+            document.querySelectorAll('#rotationTable tbody tr').forEach(row => {
+                const residentName = row.querySelector('td:first-child .fw-bold').textContent;
+                const residentId = row.querySelector('td:first-child .text-muted').textContent;
+                const supervisor = row.querySelector('td:nth-child(2) select').value;
+                const rotation1 = row.querySelector('td:nth-child(3) select').value;
+                const period1 = row.querySelector('td:nth-child(3) input').value;
+                const rotation2 = row.querySelector('td:nth-child(4) select').value;
+                const period2 = row.querySelector('td:nth-child(4) input').value;
+                const rotation3 = row.querySelector('td:nth-child(5) select').value;
+                const period3 = row.querySelector('td:nth-child(5) input').value;
+                
+                rows.push([
+                    `${residentName}\n${residentId}`,
+                    supervisor,
+                    rotation1,
+                    period1,
+                    rotation2,
+                    period2,
+                    rotation3,
+                    period3,
+    row.querySelector('.status-select').value.toUpperCase()  // Status value
+]);
+            });
+            
+            // Add table
+            doc.autoTable({
+                head: [headers],
+                body: rows,
+                startY: 35,
+                styles: {
+                    fontSize: 8,
+                    cellPadding: 2,
+                    overflow: 'linebreak'
+                },
+                headStyles: {
+                    fillColor: [44, 94, 79], // Primary color
+                    textColor: 255,
+                    fontSize: 9
+                },
+                alternateRowStyles: {
+                    fillColor: [248, 249, 250] // Secondary color
+                },
+                columnStyles: {
+                    0: { cellWidth: 25 },
+                    1: { cellWidth: 20 },
+                    2: { cellWidth: 20 },
+                    3: { cellWidth: 15 },
+                    4: { cellWidth: 20 },
+                    5: { cellWidth: 15 },
+                    6: { cellWidth: 20 },
+                    7: { cellWidth: 15 }
+                }
+            });
+            
+            // Save the PDF
+            doc.save(`${department}_rotation_plan_${academicYear}_${rotationPeriod}.pdf`);
+        }
+        
+        // Generate department-specific report
+        function generateDepartmentReport(department) {
+            const doc = new jsPDF();
+            
+            // Add title
+            doc.setFontSize(18);
+            doc.setTextColor(44, 94, 79); // Primary color
+            doc.text(`${department.charAt(0).toUpperCase() + department.slice(1)} Department Summary Report`, 105, 15, { align: 'center' });
+            
+            // Add current date
+            const today = new Date();
+            doc.setFontSize(10);
+            doc.setTextColor(108, 117, 125); // Text light color
+            doc.text(`Generated on: ${today.toLocaleDateString()}`, 105, 22, { align: 'center' });
+            
+            // Add department statistics
+            doc.setFontSize(12);
+            doc.setTextColor(0, 0, 0);
+            
+            // Sample data - in a real app this would come from your database
+            const stats = {
+                medicine: {
+                    totalResidents: 24,
+                    activeRotations: 18,
+                    upcomingRotations: 6,
+                    supervisors: 8,
+                    mostCommonRotation: "Cardiology"
+                },
+                surgical: {
+                    totalResidents: 18,
+                    activeRotations: 15,
+                    upcomingRotations: 3,
+                    supervisors: 6,
+                    mostCommonRotation: "General Surgery"
+                },
+                gynecology: {
+                    totalResidents: 12,
+                    activeRotations: 10,
+                    upcomingRotations: 2,
+                    supervisors: 5,
+                    mostCommonRotation: "Obstetrics"
+                }
+            };
+            
+            const deptStats = stats[department];
+            
+            doc.text(`Department Statistics:`, 14, 35);
+            doc.text(`- Total Residents: ${deptStats.totalResidents}`, 20, 45);
+            doc.text(`- Active Rotations: ${deptStats.activeRotations}`, 20, 55);
+            doc.text(`- Upcoming Rotations: ${deptStats.upcomingRotations}`, 20, 65);
+            doc.text(`- Supervisors: ${deptStats.supervisors}`, 20, 75);
+            doc.text(`- Most Common Rotation: ${deptStats.mostCommonRotation}`, 20, 85);
+            
+            // Add a sample chart (in a real app you would generate an actual chart)
+            doc.setDrawColor(44, 94, 79);
+            doc.setFillColor(44, 94, 79);
+            doc.rect(120, 40, 80, 50, 'F');
+            doc.setTextColor(255, 255, 255);
+            doc.text("Rotation Distribution Chart", 160, 60, { align: 'center' });
+            
+            // Save the PDF
+            doc.save(`${department}_department_report.pdf`);
+        }
+    </script>
+</body>
+</html>
